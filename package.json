@@ -60,7 +60,7 @@
 		"test": "vitest",
 		"test:ui": "vitest --ui",
 		"test:run": "vitest run",
-		"test:types": "tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext test/types.ts",
+		"test:types": "tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext test/types.ts && tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext test/types-define.ts",
 		"test:coverage": "vitest run --coverage",
 		"test:browser": "playwright test --workers=1",
 		"demo:check": "node scripts/check-demo-shared.js",

@@ -8,6 +8,7 @@ export default [
 			'package-lock.json',
 			'demo/**',
 			'test/types.ts',
+			'test/types-define.ts',
 		],
 	},
 	{
