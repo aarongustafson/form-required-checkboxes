@@ -447,33 +447,46 @@ export class FormRequiredCheckboxesElement extends HTMLElement {
 			this.#generatedLegend = { element: this.__$legend, id };
 		}
 		const target = this.__$fieldset ? this.__$fieldset : this;
-		const current = target.getAttribute('aria-labelledby');
-		if (!this.#association || current !== this.#association.written)
-			this.#association = { target, before: current };
-		const labelValue = [
-			...new Set(
-				[
-					...(this.#association.before?.split(/\s+/) || []),
-					this.__$legend?.id,
-					this.__$description.id,
-				].filter(Boolean),
-			),
-		].join(' ');
-		if (target.getAttribute('aria-labelledby') !== labelValue) {
+		this.__restoreLabelReferences();
+		const before = target.getAttribute('aria-labelledby');
+		const references = new Set(before?.split(/\s+/).filter(Boolean) || []);
+		const added = [this.__$legend?.id, this.__$description.id].filter(
+			(id) => id && !references.has(id),
+		);
+		const labelValue = [...new Set([...references, ...added])].join(' ');
+		if (before !== labelValue) {
 			target.setAttribute('aria-labelledby', labelValue);
 		}
-		this.#association.written = labelValue;
+		this.#association = { target, before, written: labelValue, added };
 	}
 
-	__restoreAssociation() {
+	__restoreLabelReferences() {
 		if (this.#association) {
-			const { target, before, written } = this.#association;
-			if (target.getAttribute('aria-labelledby') === written) {
+			const { target, before, written, added } = this.#association;
+			const current = target.getAttribute('aria-labelledby');
+			if (current === written) {
 				if (before === null) target.removeAttribute('aria-labelledby');
 				else target.setAttribute('aria-labelledby', before);
+			} else if (current !== null) {
+				const references = current.split(/\s+/).filter(Boolean);
+				const remaining = references.filter(
+					(id) => !added.includes(id),
+				);
+				if (remaining.length !== references.length) {
+					if (remaining.length)
+						target.setAttribute(
+							'aria-labelledby',
+							remaining.join(' '),
+						);
+					else target.removeAttribute('aria-labelledby');
+				}
 			}
 			this.#association = null;
 		}
+	}
+
+	__restoreAssociation() {
+		this.__restoreLabelReferences();
 		if (this.#generatedLegend) {
 			const { element, id } = this.#generatedLegend;
 			if (element.id === id) element.removeAttribute('id');

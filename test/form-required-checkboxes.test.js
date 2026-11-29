@@ -188,6 +188,72 @@ describe('FormRequiredCheckboxesElement', () => {
 			expect(input.checked).toBe(true);
 		});
 
+		it('preserves edited label references without accumulating generated IDs on reconnect', async () => {
+			const element = await group();
+			const fieldset = element.querySelector('fieldset');
+			const form = element.closest('form');
+			const applicationLabel = document.createElement('span');
+			applicationLabel.id = 'application-label';
+			applicationLabel.textContent = 'Application instructions';
+			container.append(applicationLabel);
+			for (let cycle = 0; cycle < 2; cycle++) {
+				const noticeId = element.querySelector('small').id;
+				fieldset.setAttribute(
+					'aria-labelledby',
+					[
+						...new Set([
+							...fieldset
+								.getAttribute('aria-labelledby')
+								.split(/\s+/),
+							'application-label',
+						]),
+					].join(' '),
+				);
+				element.remove();
+				expect(
+					fieldset.getAttribute('aria-labelledby').split(/\s+/),
+				).toEqual(['authored-name', 'application-label']);
+				form.append(element);
+				expect(element.refresh()).toBe(true);
+				const references = fieldset
+					.getAttribute('aria-labelledby')
+					.split(/\s+/);
+				expect(references).not.toContain(noticeId);
+				expect(references).toEqual([
+					'authored-name',
+					'application-label',
+					element.querySelector('small').id,
+				]);
+			}
+		});
+
+		it('preserves edited labels through refresh and removes only newly added references', async () => {
+			const element = await group();
+			const fieldset = element.querySelector('fieldset');
+			const legend = element.querySelector('legend');
+			const noticeId = element.querySelector('small').id;
+			fieldset.setAttribute(
+				'aria-labelledby',
+				`application-first ${noticeId} authored-name application-last`,
+			);
+			legend.id = 'replacement-name';
+			expect(element.refresh()).toBe(true);
+			expect(
+				fieldset.getAttribute('aria-labelledby').split(/\s+/),
+			).toEqual([
+				'application-first',
+				'authored-name',
+				'application-last',
+				'replacement-name',
+				noticeId,
+			]);
+			element.remove();
+			expect(fieldset.getAttribute('aria-labelledby')).toBe(
+				'application-first authored-name application-last',
+			);
+			expect(legend.id).toBe('replacement-name');
+		});
+
 		it('does not initialize after removal before the scheduled frame', async () => {
 			const element = document.createElement('form-required-checkboxes');
 			element.required = '1';

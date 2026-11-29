@@ -107,7 +107,8 @@ When the component connects, it reads its configuration and collects its
 checkboxes. It adds a `small` notice after the legend and includes both the
 legend and notice in the fieldset’s accessible name through `aria-labelledby`.
 Generated notice and legend IDs are unique. Existing authored naming references
-are preserved.
+are preserved. Refresh and disconnect remove only label references added by
+the component, preserving references added by your scripts.
 
 The component counts selections on `submit` and `formdata`. If the count is
 outside the limits, it prevents the event’s default action and sets a custom
