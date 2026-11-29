@@ -433,6 +433,11 @@ export class FormRequiredCheckboxesElement extends HTMLElement {
 	}
 
 	__setupAccessibleName() {
+		if (
+			this.#generatedLegend &&
+			this.#generatedLegend.element !== this.__$legend
+		)
+			this.__restoreAssociation();
 		if (this.__$legend && !this.__$legend.id) {
 			let id;
 			do {

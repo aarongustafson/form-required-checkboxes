@@ -41,6 +41,42 @@ describe('FormRequiredCheckboxesElement', () => {
 			return container.querySelector('form-required-checkboxes');
 		}
 
+		it.each([false, true])(
+			'releases replaced legend IDs while preserving authored changes (%s)',
+			async (authoredChange) => {
+				const element = await group();
+				const fieldset = element.querySelector('fieldset');
+				const legend = element.querySelector('legend');
+				fieldset.removeAttribute('aria-labelledby');
+				legend.removeAttribute('id');
+				expect(element.refresh()).toBe(true);
+				const generatedId = legend.id;
+				expect(generatedId).not.toBe('');
+				if (authoredChange) legend.id = 'application-legend';
+				const replacement = document.createElement('legend');
+				replacement.textContent = 'Replacement skills';
+				legend.replaceWith(replacement);
+				container.append(legend);
+				expect(element.refresh()).toBe(true);
+				expect(legend.id).toBe(
+					authoredChange ? 'application-legend' : '',
+				);
+				expect(replacement.id).not.toBe('');
+				expect(
+					fieldset.getAttribute('aria-labelledby').split(/\s+/),
+				).toContain(replacement.id);
+				expect(
+					fieldset.getAttribute('aria-labelledby').split(/\s+/),
+				).not.toContain(generatedId);
+				element.remove();
+				expect(replacement.hasAttribute('id')).toBe(false);
+				expect(fieldset.hasAttribute('aria-labelledby')).toBe(false);
+				expect(legend.id).toBe(
+					authoredChange ? 'application-legend' : '',
+				);
+			},
+		);
+
 		it('merges shared templates per rule and gives instance messages precedence', async () => {
 			container.innerHTML = `<script type="application/json" data-form-required-checkboxes-config>
 				{"notice-message":{"range":"De {min} à {max}, choisissez."},"error-message":"Entre {min} et {max}, s’il vous plaît."}
