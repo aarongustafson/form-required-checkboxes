@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
 	testDir: './test/browser',
 	workers: 1,
-	use: { baseURL: 'http://checkboxes.test' },
+	use: { trace: 'retain-on-failure', baseURL: 'http://checkboxes.test' },
 	projects: [
 		{ name: 'chromium', use: { ...devices['Desktop Chrome'] } },
 		{ name: 'firefox', use: { ...devices['Desktop Firefox'] } },
