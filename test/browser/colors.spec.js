@@ -11,7 +11,7 @@ const read = (path) =>
 // Playwright's HTTP client to the exclusive fixture, without another server.
 async function routeFixture(context) {
 	await context.route(
-		'https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.1.0/**',
+		'https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.2.0/**',
 		(route) => route.abort(),
 	);
 	await context.route(
