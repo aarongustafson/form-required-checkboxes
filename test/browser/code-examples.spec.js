@@ -11,6 +11,11 @@ const root = new URL('../../', import.meta.url);
 const packageJSON = JSON.parse(
 	await readFile(new URL('package.json', root), 'utf8'),
 );
+const fullDemoPages = Object.entries(
+	JSON.parse(await readFile(new URL('demo/pages.json', root), 'utf8')),
+)
+	.filter(([name, type]) => type === 'full' && name !== 'index.html')
+	.map(([name]) => name);
 
 test.describe('shared example tabs', () => {
 	test.skip(
@@ -19,7 +24,7 @@ test.describe('shared example tabs', () => {
 	);
 	const origin = 'http://code-demo.test';
 	const cdn =
-		'https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.1.0/';
+		'https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.2.0/';
 	const toggle = (page) => page.locator('#demo-tabs-controls button');
 	const pair = (page) => page.locator('.code-demo-pair').first();
 	const authoredCode = (example) =>
@@ -42,6 +47,43 @@ test.describe('shared example tabs', () => {
 		return authoredLabels(page);
 	}
 
+	test('names example groups from their own preceding headings', async ({
+		page,
+	}) => {
+		const titles = ['Inset configuration', 'Website appearance'];
+		await open(page, {
+			transformHtml: (html) =>
+				html.replace(
+					/(<main\b[^>]*>)/,
+					`$1
+				<section data-heading-fixture>
+				<h2>General section title</h2>
+				${titles
+					.map(
+						(
+							title,
+						) => `<h3>${title}</h3><p>Configuration details.</p>
+					<div class="code-demo-pair">
+					<tabbed-interface data-demo-tabs presentation="linear">
+					<h4 data-demo-tab="code" hidden>Code</h4>
+					<micro-lighter class="code-panel" language="html" controls="copy">
+					<pre tabindex="0" aria-label="${title} code"><code>&lt;p&gt;Example&lt;/p&gt;</code></pre>
+					</micro-lighter>
+					<h4 data-demo-tab="live" hidden>Live example</h4>
+					<div class="demo" data-demo-label="Live example"><p>Example</p></div>
+					</tabbed-interface></div>`,
+					)
+					.join('')}
+				</section>`,
+				),
+		});
+		const groups = page.locator('[data-heading-fixture] tabbed-interface');
+		for (const [index, title] of titles.entries()) {
+			await expect(groups.nth(index)).toHaveAccessibleName(title);
+			await expect(groups.nth(index).getByRole('tab')).toHaveCount(2);
+		}
+	});
+
 	test('prepares highlighter metadata in the document that requested the module', async ({
 		page,
 	}) => {
@@ -61,20 +103,96 @@ test.describe('shared example tabs', () => {
 		await expect(panel).toHaveAttribute('data-authored-snippet', /\S/);
 	});
 
-	test('enables Code-first tabs on the CDN example pages too', async ({
-		page,
-	}) => {
-		await serveDemo(page, { tabs: true });
-		for (const name of ['esm.html', 'unpkg.html']) {
-			await page.goto(`${origin}/demo/${name}`);
-			const names = await authoredLabels(page);
-			await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
-			await expect(
-				pair(page).getByRole('tab', { name: names.code, exact: true }),
-			).toHaveAttribute('aria-selected', 'true');
-			await expect(pair(page).locator('.demo')).toBeHidden();
-		}
-	});
+	for (const codeOnly of [false, true]) {
+		test(`other declared full demo pages support ${codeOnly ? 'code-only guides without tabs' : 'Code-first tabs'}`, async ({
+			page,
+		}) => {
+			await serveDemo(page, {
+				tabs: true,
+				transformHtml: codeOnly
+					? (html) =>
+							html.replace(
+								/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/,
+								(match, opening, content, closing) => {
+									const status = content.match(
+										/<p\b[^>]*\bid=["']microlighter-status["'][^>]*>[\s\S]*?<\/p>/,
+									);
+									if (!status)
+										throw new Error(
+											'Missing authored code enhancement status.',
+										);
+									return `${opening}${status[0]}
+										<micro-lighter class="code-panel" language="javascript" controls="copy" data-label="JavaScript">
+										<pre tabindex="0" aria-label="Integration code"><code>const integration = "${'x'.repeat(240)}";</code></pre>
+										</micro-lighter>${closing}`;
+								},
+							)
+					: undefined,
+			});
+			for (const name of fullDemoPages) {
+				await page.goto(`${origin}/demo/${name}`);
+				if (codeOnly) {
+					await expect(pair(page)).toHaveCount(0);
+					await expect(toggle(page)).toHaveAttribute(
+						'aria-pressed',
+						'true',
+					);
+					await expect(page.getByRole('tab')).toHaveCount(0);
+					await expect(
+						page.locator('#microlighter-status'),
+					).toHaveCount(1);
+					await expect(
+						page.locator('main micro-lighter').getByRole('button'),
+					).toBeVisible();
+					await expect(
+						page.locator('main pre').first(),
+					).toBeVisible();
+					await expect(
+						page.locator('#microlighter-status'),
+					).toBeEmpty();
+					await expect(
+						page.locator('#microlighter-status'),
+					).toBeHidden();
+					for (const width of [320, 1400]) {
+						await page.setViewportSize({ width, height: 900 });
+						await expect
+							.poll(() =>
+								page.evaluate(
+									() =>
+										document.documentElement.scrollWidth <=
+										innerWidth,
+								),
+							)
+							.toBe(true);
+						if (width === 320) {
+							expect(
+								await page
+									.locator('main pre')
+									.evaluate(
+										(element) =>
+											element.scrollWidth >
+											element.clientWidth,
+									),
+							).toBe(true);
+						}
+					}
+				}
+				if (!(await pair(page).count())) continue;
+				const names = await authoredLabels(page);
+				await expect(toggle(page)).toHaveAttribute(
+					'aria-pressed',
+					'true',
+				);
+				await expect(
+					pair(page).getByRole('tab', {
+						name: names.code,
+						exact: true,
+					}),
+				).toHaveAttribute('aria-selected', 'true');
+				await expect(pair(page).locator('.demo')).toBeHidden();
+			}
+		});
+	}
 
 	test('defaults to Code, supports keyboard selection, and preserves live nodes and values when disabled', async ({
 		page,
@@ -133,6 +251,46 @@ test.describe('shared example tabs', () => {
 		await expect(
 			pair(page).getByRole('textbox', { name: 'Draft' }),
 		).toHaveValue('Keep this draft');
+	});
+
+	test('retains the focused section without rewriting authored opening selection', async ({
+		page,
+	}) => {
+		const names = await open(page, {
+			transformHtml: (html) =>
+				html.replace(
+					'<tabbed-interface data-demo-tabs',
+					'<tabbed-interface default-tab="0" data-demo-tabs',
+				),
+		});
+		const host = pair(page).locator(':scope > tabbed-interface');
+		await expect(host).toHaveAttribute('default-tab', '0');
+		await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+		await toggle(page).click();
+		await expect(host).toHaveAttribute('data-layout', 'linear');
+		await host.locator('.demo').evaluate((element) => {
+			const input = document.createElement('input');
+			input.setAttribute('aria-label', 'Presentation draft');
+			element.append(input);
+		});
+		const draft = host.getByRole('textbox', { name: 'Presentation draft' });
+		await draft.fill('Keep this focused draft');
+		// Activate the global control without moving focus out of the example.
+		await toggle(page).evaluate((button) => button.click());
+		const live = host.getByRole('tab', { name: names.live, exact: true });
+		await expect(live).toHaveAttribute('aria-selected', 'true');
+		await expect(draft).toBeFocused();
+		await expect(draft).toHaveValue('Keep this focused draft');
+		await expect(host).toHaveAttribute('default-tab', '0');
+
+		await live.focus();
+		await toggle(page).evaluate((button) => button.click());
+		await expect(host).toHaveAttribute('data-layout', 'linear');
+		await expect(host).toBeFocused();
+		await toggle(page).evaluate((button) => button.click());
+		await expect(live).toBeFocused();
+		await expect(live).toHaveAttribute('aria-selected', 'true');
+		await expect(host).toHaveAttribute('default-tab', '0');
 	});
 
 	test('preserves nested tab selection and drafts without reconnecting the permanent host', async ({
