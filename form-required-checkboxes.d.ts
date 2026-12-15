@@ -54,6 +54,10 @@ export class FormRequiredCheckboxesElement extends HTMLElement {
 	set error(value: string | null | undefined);
 	get required(): string | null;
 	set required(value: string | null | undefined);
+	/**
+	 * Component-defined accessor reflecting only the host's native lang attribute;
+	 * empty when absent, not the effective lookup language.
+	 */
 	lang: string;
 	readonly enhanced: boolean;
 	readonly checkedCount: number;
