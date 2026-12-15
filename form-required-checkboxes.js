@@ -95,6 +95,7 @@ function inheritedLanguage(element) {
 /**
  * Native checkbox count validation with authored message templates.
  * @element form-required-checkboxes
+ * @attr {string} lang - Native language attribute used for number formatting and deprecated message catalogs, not automatic translation. Lookup starts at the host, then ancestors across shadow hosts; the first present lang wins, with empty or absent throughout using English. Catalog lookup lowercases and merges each key from English through hyphen-separated prefixes to the full locale; registered keys override built-ins at each level, while missing keys retain earlier values. Catalog lookup does not validate tags; invalid Intl.NumberFormat locales log an error and use English number formatting independently. Instance *-message templates, then nonempty legacy overrides, then shared per-rule messages take precedence over catalogs. Setup/reconnection, explicit refresh(), or a changed observed host attribute on an enhanced instance rereads language; ancestor/shadow-host lang and catalog/shared-message edits are not observed. Prefer authored instance/shared messages to deprecated catalogs.
  * @fires form-required-checkboxes:change - A changed count-constraint outcome.
  */
 export class FormRequiredCheckboxesElement extends HTMLElement {
@@ -221,6 +222,11 @@ export class FormRequiredCheckboxesElement extends HTMLElement {
 		}
 	}
 
+	/**
+	 * Component-defined accessor reflecting only the host's native lang attribute;
+	 * empty when absent, not the effective lookup language. Nullish assignments
+	 * remove the attribute.
+	 */
 	get lang() {
 		return this.getAttribute('lang') ?? '';
 	}

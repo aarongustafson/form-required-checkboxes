@@ -160,14 +160,14 @@ Unset configuration strings return `null`; `lang` returns the native-compatible
 empty string when absent. Nullish assignments remove configuration attributes.
 Properties assigned before definition are replayed through their setters.
 
-| Attribute/property                 | Values and behavior                                                                                                              | Default                                                    |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `required`                         | A count such as `"3"` means exactly 3; `"2-4"` means 2 through 4; `"0-3"` allows 0 through 3. This is a string, not a Boolean.   | Required; no default                                       |
-| `notice-message` / `noticeMessage` | Complete notice template using `{n}`, `{min}`, and `{max}`. Updates in place.                                                    | [Message precedence](#author-complete-phrases)             |
-| `error-message` / `errorMessage`   | Complete native validation-error template using the same tokens. Updates an existing component-owned error without moving focus. | [Message precedence](#author-complete-phrases)             |
-| `notice`                           | **Deprecated.** Literal notice override; use `notice-message` / `noticeMessage` or shared JSON messages instead.                 | Generated from the limits and language                     |
-| `error`                            | **Deprecated.** Literal validation-error override; use `error-message` / `errorMessage` or shared JSON messages instead.         | Generated from the limits and language                     |
-| `lang`                             | Language code such as `"en"`, `"es"`, or `"fr"`.                                                                                 | Nearest ancestor language, document language, then English |
+| Attribute/property                 | Values and behavior                                                                                                                    | Default                                               |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `required`                         | A count such as `"3"` means exactly 3; `"2-4"` means 2 through 4; `"0-3"` allows 0 through 3. This is a string, not a Boolean.         | Required; no default                                  |
+| `notice-message` / `noticeMessage` | Complete notice template using `{n}`, `{min}`, and `{max}`. Updates in place.                                                          | [Message precedence](#author-complete-phrases)        |
+| `error-message` / `errorMessage`   | Complete native validation-error template using the same tokens. Updates an existing component-owned error without moving focus.       | [Message precedence](#author-complete-phrases)        |
+| `notice`                           | **Deprecated.** Literal notice override; use `notice-message` / `noticeMessage` or shared JSON messages instead.                       | Generated from the limits and language                |
+| `error`                            | **Deprecated.** Literal validation-error override; use `error-message` / `errorMessage` or shared JSON messages instead.               | Generated from the limits and language                |
+| `lang`                             | Native language attribute for number formatting and deprecated catalog selection; see [language lookup](#language-lookup-and-updates). | First present host/ancestor `lang`, otherwise English |
 
 Empty legacy `notice` and `error` attributes use fallback messages. New
 `*-message` templates must be nonempty and contain only supported tokens.
@@ -224,9 +224,8 @@ Use `notice-message` and `error-message` for one group:
 
 Tokens are replaced once as literal text, never HTML. `{min}` and `{max}` are
 the bounds; `{n}` is the maximum, including for an exact count. Numbers use
-the nearest authored language, including across shadow hosts. An explicit empty
-`lang` stops inheritance and uses English. Malformed formatting locales are
-logged and use English number formatting.
+the [effective language](#language-lookup-and-updates). `lang` doesn’t translate
+authored messages, labels, or other page content.
 
 The `notice` and `error` attributes and properties are **deprecated and will be
 removed in a future major release**. They remain supported as literal overrides
@@ -241,8 +240,30 @@ For each message, precedence is:
 1. New instance `*-message` template.
 2. Nonempty legacy instance override.
 3. Shared page message for that rule.
-4. Registered language key.
-5. Built-in language key, then English.
+4. Deprecated catalogs, merged per key as described below.
+
+### Language lookup and updates
+
+The component checks its own native `lang` attribute first, then walks parent
+elements, crossing shadow roots through their hosts. The document element’s
+language participates only when that walk reaches it. The first present
+attribute wins: an empty `lang` stops the walk and uses English, as does finding
+no attribute. The component’s own `lang` accessor reflects only its attribute,
+returning `""` when absent; it doesn’t return the effective language.
+
+Number formatting uses that language with `Intl.NumberFormat`. Unsupported but
+well-formed locales use the platform’s locale fallback. Invalid formatting
+locales are logged and use English number formatting. Catalog lookup is
+separate: it lowercases and splits the value on hyphens without validating the
+language tag, so even an invalid formatting locale can match a catalog prefix.
+
+Initial setup and reconnection read the language and messages again. On an
+enhanced instance, changing an observed host attribute (`lang`, `required`,
+`notice-message`, `error-message`, `notice`, or `error`) also rereads them.
+Ancestor and shadow-host language changes, shared JSON edits, and catalog
+registration aren’t observed. Call `refresh()` after those changes; checkbox
+changes alone don’t reread configuration. Initial setup failure still requires
+`refresh()` or reconnection to retry.
 
 ### Share messages across groups
 
@@ -278,9 +299,15 @@ messages so the application owns its wording and translations. Catalog removal
 is reserved for a future major release.
 
 Existing built-in languages remain `en`, `zh`, `hi`, `es`, `fr`, `ar`, `bn`,
-`pt`, `ru`, `ja`, `de`, `pa`, `jv`, `ko`, `vi`, and `it`. Regional codes fall
-back through parent languages to English, merging each message key. The
-[translation source](./translations.js) is still shipped.
+`pt`, `ru`, `ja`, `de`, `pa`, `jv`, `ko`, `vi`, and `it`. Lookup starts with
+built-in English, then registered English, and merges each hyphen-separated
+prefix from the base language to the full lowercased locale. At each level,
+registered keys override built-in keys; more-specific keys override earlier
+ones, including registered parent-language keys. Missing keys retain the
+earlier value, so an unmatched language keeps English. This catalog fallback
+is independent of number-formatting fallback and remains below authored
+instance/shared messages in precedence. The [translation source](./translations.js)
+is still shipped.
 
 `FormRequiredCheckboxesElement.registerTranslations()` now validates and merges
 partial language sets per key instead of erasing unrelated templates. Invalid
