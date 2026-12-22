@@ -1,0 +1,22 @@
+{
+	"id": "optional-maximum",
+	"title": "Choose up to three toppings",
+	"description": "optional-maximum/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Up to 3 Selections (Optional) code 3",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "optional-maximum/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "optional-maximum/example.html",
+			"language": "html",
+			"include": ["L2-L13", "L34-L36"]
+		}
+	]
+}

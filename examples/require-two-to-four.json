@@ -1,0 +1,22 @@
+{
+	"id": "require-two-to-four",
+	"title": "Choose two through four interests",
+	"description": "require-two-to-four/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Require 2-4 Selections code 2",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "require-two-to-four/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "require-two-to-four/example.html",
+			"language": "html",
+			"include": ["L2-L9", "L30-L32"]
+		}
+	]
+}

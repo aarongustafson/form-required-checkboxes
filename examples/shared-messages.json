@@ -1,0 +1,20 @@
+{
+	"id": "shared-messages",
+	"title": "Share wording across groups",
+	"description": "shared-messages/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Shared checkbox messages code",
+		"live": "Live example"
+	},
+	"live": { "html": "shared-messages/example.html" },
+	"sources": [
+		{
+			"file": "shared-messages/example.html",
+			"language": "html",
+			"include": ["L1-L14", "L19-L29", "L33-L34"]
+		}
+	],
+	"storybook": false
+}

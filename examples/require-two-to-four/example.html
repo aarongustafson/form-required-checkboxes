@@ -1,0 +1,38 @@
+<form id="form2">
+	<form-required-checkboxes required="2-4">
+		<fieldset>
+			<legend>Select 2-4 interests</legend>
+			<div>
+				<label>
+					<input type="checkbox" name="interests[]" value="music" />
+					Music </label
+				><!-- options continue -->
+				<label>
+					<input type="checkbox" name="interests[]" value="sports" />
+					Sports
+				</label>
+				<label>
+					<input type="checkbox" name="interests[]" value="reading" />
+					Reading
+				</label>
+				<label>
+					<input type="checkbox" name="interests[]" value="gaming" />
+					Gaming
+				</label>
+				<label>
+					<input type="checkbox" name="interests[]" value="cooking" />
+					Cooking
+				</label>
+				<label>
+					<input type="checkbox" name="interests[]" value="travel" />
+					Travel
+				</label>
+			</div>
+		</fieldset>
+	</form-required-checkboxes>
+	<button type="submit">Submit</button>
+	<button type="reset">Reset</button>
+	<p class="form-result" role="status" hidden="">
+		Valid selections. This demo hasn’t sent your data.
+	</p>
+</form>

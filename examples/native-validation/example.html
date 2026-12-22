@@ -1,0 +1,38 @@
+<form id="form7">
+	<label>
+		Email address
+		<input type="email" required="" name="email" />
+	</label>
+	<form-required-checkboxes required="3">
+		<fieldset>
+			<legend>Choose 3 preferences</legend>
+			<div>
+				<label
+					><input type="checkbox" name="prefs[]" value="1" /> Option
+					1</label
+				><!-- options continue -->
+				<label
+					><input type="checkbox" name="prefs[]" value="2" /> Option
+					2</label
+				>
+				<label
+					><input type="checkbox" name="prefs[]" value="3" /> Option
+					3</label
+				>
+				<label
+					><input type="checkbox" name="prefs[]" value="4" /> Option
+					4</label
+				>
+				<label
+					><input type="checkbox" name="prefs[]" value="5" /> Option
+					5</label
+				>
+			</div>
+		</fieldset>
+	</form-required-checkboxes>
+	<button type="submit">Submit</button>
+	<button type="reset">Reset</button>
+	<p class="form-result" role="status" hidden="">
+		Valid selections. This demo hasn’t sent your data.
+	</p>
+</form>

@@ -1,0 +1,34 @@
+<form id="form1">
+	<form-required-checkboxes required="3">
+		<fieldset>
+			<legend>Choose your top 3 skills</legend>
+			<div>
+				<label>
+					<input type="checkbox" name="skills[]" value="js" />
+					JavaScript </label
+				><!-- options continue -->
+				<label>
+					<input type="checkbox" name="skills[]" value="py" />
+					Python
+				</label>
+				<label>
+					<input type="checkbox" name="skills[]" value="java" />
+					Java
+				</label>
+				<label>
+					<input type="checkbox" name="skills[]" value="go" />
+					Go
+				</label>
+				<label>
+					<input type="checkbox" name="skills[]" value="rust" />
+					Rust
+				</label>
+			</div>
+		</fieldset>
+	</form-required-checkboxes>
+	<button type="submit">Submit</button>
+	<button type="reset">Reset</button>
+	<p class="form-result" role="status" hidden="">
+		Valid selections. This demo hasn’t sent your data.
+	</p>
+</form>

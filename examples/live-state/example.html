@@ -1,0 +1,36 @@
+<form>
+	<form-required-checkboxes id="state-group" required="1-2">
+		<fieldset>
+			<legend>Choose 1–2 skills, or allow up to three</legend>
+			<label
+				><input
+					type="checkbox"
+					name="state-skills"
+					value="html"
+					checked=""
+				/>
+				HTML</label
+			><!-- options continue -->
+			<label
+				><input type="checkbox" name="state-skills" value="css" />
+				CSS</label
+			>
+			<label
+				><input type="checkbox" name="state-skills" value="js" />
+				JavaScript</label
+			>
+		</fieldset>
+	</form-required-checkboxes>
+	<p
+		id="group-state"
+		role="status"
+		data-message="{count} selected. {validity}"
+		data-valid-message="Within the limits."
+		data-invalid-message="Adjust your selection."
+		hidden=""
+	></p>
+	<button type="button" data-allow-three="" disabled>
+		Allow up to three
+	</button>
+	<button type="reset">Reset selections</button>
+</form>

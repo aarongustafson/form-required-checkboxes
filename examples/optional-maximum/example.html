@@ -1,0 +1,42 @@
+<form id="form3">
+	<form-required-checkboxes required="0-3">
+		<fieldset>
+			<legend>Choose up to 3 toppings</legend>
+			<div>
+				<label>
+					<input
+						type="checkbox"
+						name="toppings[]"
+						value="pepperoni"
+					/>
+					Pepperoni </label
+				><!-- options continue -->
+				<label>
+					<input
+						type="checkbox"
+						name="toppings[]"
+						value="mushrooms"
+					/>
+					Mushrooms
+				</label>
+				<label>
+					<input type="checkbox" name="toppings[]" value="olives" />
+					Olives
+				</label>
+				<label>
+					<input type="checkbox" name="toppings[]" value="onions" />
+					Onions
+				</label>
+				<label>
+					<input type="checkbox" name="toppings[]" value="peppers" />
+					Peppers
+				</label>
+			</div>
+		</fieldset>
+	</form-required-checkboxes>
+	<button type="submit">Submit</button>
+	<button type="reset">Reset</button>
+	<p class="form-result" role="status" hidden="">
+		Valid selections. This demo hasn’t sent your data.
+	</p>
+</form>

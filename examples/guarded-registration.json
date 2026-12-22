@@ -1,0 +1,25 @@
+{
+	"id": "guarded-registration",
+	"title": "Guarded registration",
+	"description": "unpkg/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Guarded registration code 1", "live": "Live example" },
+	"live": {
+		"html": "unpkg/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "unpkg/registration.html",
+			"language": "html",
+			"registration": true
+		},
+		{
+			"file": "unpkg/example.html",
+			"language": "html",
+			"include": ["L2-L8", "L21-L22"]
+		}
+	],
+	"storybook": false
+}

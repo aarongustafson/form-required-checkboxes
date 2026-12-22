@@ -30,7 +30,7 @@ it('all import pages retain authored status, fallback instructions, code/live pa
 			'Selection-count',
 			'validate selections on the server',
 			'<footer>',
-			'./demo.js',
+			'./example-behaviors.js',
 		]) {
 			expect(html.replace(/\s+/g, ' '), `${name}: ${marker}`).toContain(
 				marker,
@@ -143,13 +143,14 @@ it('keeps snippets focused while leaving complete live checkbox groups', async (
 						.includes('form-result'),
 				),
 			).toBe(false);
-			expect(
-				snippet.some(
-					(element) =>
-						element.tagName === 'form' &&
-						attribute(element, 'id') !== null,
-				),
-			).toBe(false);
+			const formIds = snippet
+				.filter((element) => element.tagName === 'form')
+				.map((element) => attribute(element, 'id'))
+				.filter((id) => id !== null);
+			// This example teaches native submission order within one form.
+			expect(formIds).toEqual(
+				code.closest('#native-validation') ? ['form7'] : [],
+			);
 			const language = code.closest('pre').getAttribute('lang');
 			if (language) {
 				expect(

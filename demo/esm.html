@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>form-required-checkboxes via esm.sh</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
@@ -12,13 +12,13 @@
 		<header>
 			<p class="eyebrow">Web component / esm</p>
 			<h1>&lt;form-required-checkboxes&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				Import the class and register it manually.
 				<a
 					href="https://github.com/aarongustafson/form-required-checkboxes/blob/main/README.md"
 					>README</a
 				>
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/form-required-checkboxes/blob/main/README.md"
@@ -67,24 +67,25 @@
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				hidden
 			></p>
-
 			<p class="note">
 				The checkboxes work before enhancement. Selection-count
 				validation needs JavaScript; if the module doesn’t load, follow
 				the limits in the legend. Applications must also validate
 				selections on the server.
 			</p>
+
 			<section class="demo-section" id="manual-registration">
 				<h2>Manual registration</h2>
 				<p>
 					The class-only import doesn’t register the element. Call
 					<code>customElements.define()</code> once before using it.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -95,25 +96,27 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Manual registration code 1"
 								tabindex="0"
-							><code>&lt;script type="module"&gt;
-<mark>import { FormRequiredCheckboxesElement } from
-  'https://esm.sh/@aarongustafson/form-required-checkboxes@3.4.1/form-required-checkboxes.js?bundle&amp;target=es2022';</mark>
+								aria-label="Manual registration code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { FormRequiredCheckboxesElement } from 'https://esm.sh/@aarongustafson/form-required-checkboxes@3.4.1/form-required-checkboxes.js?bundle&amp;target=es2022';
 
-<mark>if (!customElements.get('form-required-checkboxes')) {
-  customElements.define(
-    'form-required-checkboxes',
-    FormRequiredCheckboxesElement
-  );
-}</mark>
-&lt;/script&gt;
+  if (!customElements.get('form-required-checkboxes')) {
+    customElements.define(
+      'form-required-checkboxes',
+      FormRequiredCheckboxesElement,
+    );
+  }
+&lt;/script&gt;</mark>
 
-<mark>&lt;form-required-checkboxes required="2-3"&gt;</mark>
+<mark>&lt;form-required-checkboxes required=&quot;2-3&quot;&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Select 2 or 3 toppings&lt;/legend&gt;
-    &lt;label&gt;&lt;input type="checkbox" name="toppings" value="pepperoni"&gt; Pepperoni&lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;label
+      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;toppings&quot; value=&quot;pepperoni&quot; /&gt;
+      Pepperoni&lt;/label
+    &gt;&lt;!-- options continue --&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 						</micro-lighter>
@@ -130,7 +133,7 @@
 												value="pepperoni"
 											/>
 											Pepperoni</label
-										>
+										><!-- options continue -->
 										<label
 											><input
 												type="checkbox"
@@ -159,7 +162,7 @@
 								</form-required-checkboxes>
 								<button type="submit">Submit</button>
 								<button type="reset">Reset</button>
-								<p class="form-result" role="status" hidden>
+								<p class="form-result" role="status" hidden="">
 									Valid selections. This demo hasn’t sent your
 									data.
 								</p>
@@ -173,11 +176,6 @@
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
-				View the source on
-				<a
-					href="https://github.com/aarongustafson/form-required-checkboxes"
-					>GitHub</a
-				>.
 			</p>
 		</footer>
 		<script type="module">
@@ -190,7 +188,7 @@
 				);
 			}
 		</script>
-		<script src="./demo.js" defer></script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

@@ -1,0 +1,25 @@
+{
+	"id": "manual-registration",
+	"title": "Manual registration",
+	"description": "esm/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Manual registration code 1", "live": "Live example" },
+	"live": {
+		"html": "esm/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "esm/registration.html",
+			"language": "html",
+			"registration": true
+		},
+		{
+			"file": "esm/example.html",
+			"language": "html",
+			"include": ["L2-L8", "L21-L22"]
+		}
+	],
+	"storybook": false
+}

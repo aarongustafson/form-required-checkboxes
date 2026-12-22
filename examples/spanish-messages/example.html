@@ -1,0 +1,38 @@
+<form id="form5">
+	<form-required-checkboxes
+		required="2-4"
+		notice-message="Elija entre {min} y {max} de la lista"
+		error-message="Debe elegir entre {min} y {max} opciones"
+	>
+		<fieldset>
+			<legend>Opciones (elige de 2 a 4)</legend>
+			<div>
+				<label>
+					<input type="checkbox" name="opciones[]" value="1" />
+					Opción 1 </label
+				><!-- options continue -->
+				<label>
+					<input type="checkbox" name="opciones[]" value="2" />
+					Opción 2
+				</label>
+				<label>
+					<input type="checkbox" name="opciones[]" value="3" />
+					Opción 3
+				</label>
+				<label>
+					<input type="checkbox" name="opciones[]" value="4" />
+					Opción 4
+				</label>
+				<label>
+					<input type="checkbox" name="opciones[]" value="5" />
+					Opción 5
+				</label>
+			</div>
+		</fieldset>
+	</form-required-checkboxes>
+	<button type="submit">Enviar</button>
+	<button type="reset">Restablecer</button>
+	<p class="form-result" role="status" lang="es" hidden="">
+		Selecciones válidas. Esta demostración no ha enviado tus datos.
+	</p>
+</form>

@@ -1,0 +1,34 @@
+<script type="application/json" data-form-required-checkboxes-config="">
+	{
+		"notice-message": {
+			"range": "Choose {min}–{max} options."
+		}
+	}
+</script>
+<form-required-checkboxes required="1-2">
+	<fieldset>
+		<legend>Choose 1–2 meeting days</legend>
+		<label
+			><input type="checkbox" name="meeting-days" value="mon" />
+			Monday</label
+		><!-- options continue -->
+		<label
+			><input type="checkbox" name="meeting-days" value="tue" />
+			Tuesday</label
+		>
+	</fieldset>
+</form-required-checkboxes>
+<form-required-checkboxes
+	required="1-2"
+	notice-message="Choose {min}–{max} support channels."
+>
+	<fieldset>
+		<legend>Choose 1–2 support channels</legend>
+		<label
+			><input type="checkbox" name="support" value="email" /> Email</label
+		><!-- options continue -->
+		<label
+			><input type="checkbox" name="support" value="chat" /> Chat</label
+		>
+	</fieldset>
+</form-required-checkboxes>

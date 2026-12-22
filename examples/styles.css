@@ -1,0 +1,52 @@
+/* Component-specific examples only. See README.md before adding styles. */
+form-required-checkboxes {
+	display: block;
+}
+form-required-checkboxes small {
+	color: inherit;
+}
+.form-result {
+	border-inline-start: 0.25rem solid currentColor;
+	padding-inline-start: 0.75rem;
+	font-weight: bold;
+}
+
+:where(
+		#choose-three-skills,
+		#native-validation,
+		#require-two-to-four,
+		#optional-maximum,
+		#custom-messages,
+		#shared-messages,
+		#live-state,
+		#spanish-messages,
+		#french-messages,
+		.component-story
+	)
+	fieldset
+	div:has([type='checkbox']) {
+	display: flex;
+	list-style: none;
+	flex-wrap: wrap;
+	gap: 0.1rem;
+	margin-inline: 0;
+	padding-inline: 0;
+}
+:where(
+		#choose-three-skills,
+		#native-validation,
+		#require-two-to-four,
+		#optional-maximum,
+		#custom-messages,
+		#shared-messages,
+		#live-state,
+		#spanish-messages,
+		#french-messages,
+		.component-story
+	)
+	fieldset
+	label:has([type='checkbox']) {
+	flex-basis: 10rem;
+	margin-block: 0;
+	font-weight: normal;
+}
