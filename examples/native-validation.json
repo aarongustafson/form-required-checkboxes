@@ -13,7 +13,7 @@
 		{
 			"file": "native-validation/example.html",
 			"language": "html",
-			"include": ["L2-L13", "L30-L32"]
+			"include": ["L1-L13", "L30-L33", "L38"]
 		}
 	]
 }

@@ -152,6 +152,54 @@ test('copied state integration registers independently and retains native reset'
 	await expect(page.locator('#group-state')).toContainText('1 selected.');
 });
 
+test('copied native-validation example gives email priority before group validation', async ({
+	page,
+}) => {
+	await demo(page);
+	const code = await page
+		.locator('#native-validation pre code')
+		.textContent();
+	await page.route('http://checkboxes.test/copied-native.html', (route) =>
+		route.fulfill({
+			contentType: 'text/html',
+			body: `<!doctype html><html lang="en"><title>Copied native validation</title><base href="http://checkboxes.test/demo/"><body>${code}<script type="module" src="../define.js"></script></body></html>`,
+		}),
+	);
+	await page.goto('http://checkboxes.test/copied-native.html');
+	const email = page.getByRole('textbox', { name: 'Email address' });
+	const group = page.locator('form-required-checkboxes');
+	await expect(group).toHaveJSProperty('enhanced', true);
+	expect(
+		await email.evaluate(
+			(input) =>
+				input.form !== null &&
+				input.form ===
+					document
+						.querySelector('form-required-checkboxes')
+						.closest('form'),
+		),
+	).toBe(true);
+	const submit = page.getByRole('button', { name: 'Submit', exact: true });
+	await submit.click();
+	await expect(email).toBeFocused();
+	expect(await email.evaluate((input) => input.validity.valueMissing)).toBe(
+		true,
+	);
+	await expect(group.locator('input').first()).toHaveJSProperty(
+		'validationMessage',
+		'',
+	);
+	await page.keyboard.press('Escape');
+	await email.fill('example@example.com');
+	await submit.click();
+	await expect(group.locator('input').first()).toBeFocused();
+	await expect(group.locator('input').first()).toHaveJSProperty(
+		'validationMessage',
+		'You must choose exactly 3 options',
+	);
+	await expect(email).toHaveValue('example@example.com');
+});
+
 test('translucent text and borders each composite once over their surface', async ({
 	page,
 }) => {
