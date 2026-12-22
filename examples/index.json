@@ -1,0 +1,77 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-required-checkboxes",
+	"component": {
+		"package": "@aarongustafson/form-required-checkboxes",
+		"tagName": "form-required-checkboxes",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-required-checkboxes.js",
+		"translations.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "Required Checkboxes Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"registration": "registration.html",
+			"sections": [
+				{
+					"id": "exact-count",
+					"title": "Require an exact count",
+					"description": "exact-count-description.html",
+					"examples": [
+						"choose-three-skills.json",
+						"native-validation.json"
+					]
+				},
+				{
+					"id": "selection-limits",
+					"title": "Set selection limits",
+					"description": "selection-limits-description.html",
+					"examples": [
+						"require-two-to-four.json",
+						"optional-maximum.json"
+					]
+				},
+				{ "example": "custom-messages.json" },
+				{ "example": "shared-messages.json" },
+				{ "example": "live-state.json" },
+				{
+					"id": "translated-messages",
+					"title": "Translate group messages",
+					"description": "translated-messages-description.html",
+					"examples": [
+						"spanish-messages.json",
+						"french-messages.json"
+					]
+				}
+			],
+			"notice": "index-notice.html"
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "form-required-checkboxes via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"registration": "esm/registration.html",
+			"sections": [{ "example": "manual-registration.json" }],
+			"notice": "esm-notice.html"
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "form-required-checkboxes via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"registration": "unpkg/registration.html",
+			"sections": [{ "example": "guarded-registration.json" }],
+			"notice": "unpkg-notice.html"
+		}
+	]
+}

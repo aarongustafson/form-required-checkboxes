@@ -1,0 +1,22 @@
+{
+	"id": "french-messages",
+	"title": "French (Français)",
+	"description": "french-messages/description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Code de l’exemple en français",
+		"live": "Exemple interactif"
+	},
+	"live": {
+		"html": "french-messages/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "french-messages/example.html",
+			"language": "html",
+			"include": ["L2-L13", "L26-L28"]
+		}
+	]
+}

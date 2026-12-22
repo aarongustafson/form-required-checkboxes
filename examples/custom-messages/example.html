@@ -1,0 +1,38 @@
+<form id="form4">
+	<form-required-checkboxes
+		required="3"
+		notice-message="Pick exactly {n} colors you like"
+		error-message="You must select exactly {n} colors"
+	>
+		<fieldset>
+			<legend>Favorite colors (choose exactly 3)</legend>
+			<div>
+				<label>
+					<input type="checkbox" name="colors[]" value="red" />
+					Red </label
+				><!-- options continue -->
+				<label>
+					<input type="checkbox" name="colors[]" value="blue" />
+					Blue
+				</label>
+				<label>
+					<input type="checkbox" name="colors[]" value="green" />
+					Green
+				</label>
+				<label>
+					<input type="checkbox" name="colors[]" value="yellow" />
+					Yellow
+				</label>
+				<label>
+					<input type="checkbox" name="colors[]" value="purple" />
+					Purple
+				</label>
+			</div>
+		</fieldset>
+	</form-required-checkboxes>
+	<button type="submit">Submit</button>
+	<button type="reset">Reset</button>
+	<p class="form-result" role="status" hidden="">
+		Valid selections. This demo hasn’t sent your data.
+	</p>
+</form>

@@ -1,0 +1,22 @@
+{
+	"id": "spanish-messages",
+	"title": "Spanish (Español)",
+	"description": "spanish-messages/description.html",
+	"lang": "es",
+	"dir": "ltr",
+	"labels": {
+		"code": "Código del ejemplo en español",
+		"live": "Ejemplo en vivo"
+	},
+	"live": {
+		"html": "spanish-messages/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "spanish-messages/example.html",
+			"language": "html",
+			"include": ["L2-L13", "L30-L32"]
+		}
+	]
+}

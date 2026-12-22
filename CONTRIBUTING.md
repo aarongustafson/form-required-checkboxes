@@ -1,5 +1,18 @@
 # Contributing
 
+## Editing examples
+
+Edit the markup, wording, and behavior in [examples/](examples/README.md).
+`npm run examples:build` generates the demo pages and Storybook catalog from
+those files. Commit the generated output too; `npm run examples:check` checks
+that it matches its sources. `npm run pages:build` stages the public site under
+`_site/` without deploying it.
+
+The shared JSON wording example changes document-wide defaults, so it and the
+two CDN examples stay out of inline Storybook rendering. Keep form feedback
+independent of component registration so failed enhancement cannot produce a
+false success message or navigate away from the demo.
+
 <!-- native-attribute-guidance:start f993ea9cba69b3bd285b0896205c9c6c41228cca -->
 
 ## Native attribute provenance

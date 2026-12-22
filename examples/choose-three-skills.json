@@ -1,0 +1,27 @@
+{
+	"id": "choose-three-skills",
+	"title": "Choose three skills",
+	"description": "choose-three-skills/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Require Exactly 3 Selections code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "choose-three-skills/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "registration.html",
+			"language": "html",
+			"registration": true
+		},
+		{
+			"file": "choose-three-skills/example.html",
+			"language": "html",
+			"include": ["L2-L9", "L26-L28"]
+		}
+	]
+}

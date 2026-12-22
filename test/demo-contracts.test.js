@@ -30,7 +30,7 @@ it('all import pages retain authored status, fallback instructions, code/live pa
 			'Selection-count',
 			'validate selections on the server',
 			'<footer>',
-			'./demo.js',
+			'./example-behaviors.js',
 		]) {
 			expect(html.replace(/\s+/g, ' '), `${name}: ${marker}`).toContain(
 				marker,

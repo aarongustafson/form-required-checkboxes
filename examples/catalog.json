@@ -1,0 +1,350 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-required-checkboxes",
+	"component": {
+		"package": "@aarongustafson/form-required-checkboxes",
+		"tagName": "form-required-checkboxes",
+		"registrationExport": "./define.js",
+		"version": "3.4.1"
+	},
+	"styles": "/* Component-specific examples only. See README.md before adding styles. */\nform-required-checkboxes {\n\tdisplay: block;\n}\nform-required-checkboxes small {\n\tcolor: inherit;\n}\n.form-result {\n\tborder-inline-start: 0.25rem solid currentColor;\n\tpadding-inline-start: 0.75rem;\n\tfont-weight: bold;\n}\n\n:where(\n\t\t#choose-three-skills,\n\t\t#native-validation,\n\t\t#require-two-to-four,\n\t\t#optional-maximum,\n\t\t#custom-messages,\n\t\t#shared-messages,\n\t\t#live-state,\n\t\t#spanish-messages,\n\t\t#french-messages,\n\t\t.component-story\n\t)\n\tfieldset\n\tdiv:has([type='checkbox']) {\n\tdisplay: flex;\n\tlist-style: none;\n\tflex-wrap: wrap;\n\tgap: 0.1rem;\n\tmargin-inline: 0;\n\tpadding-inline: 0;\n}\n:where(\n\t\t#choose-three-skills,\n\t\t#native-validation,\n\t\t#require-two-to-four,\n\t\t#optional-maximum,\n\t\t#custom-messages,\n\t\t#shared-messages,\n\t\t#live-state,\n\t\t#spanish-messages,\n\t\t#french-messages,\n\t\t.component-story\n\t)\n\tfieldset\n\tlabel:has([type='checkbox']) {\n\tflex-basis: 10rem;\n\tmargin-block: 0;\n\tfont-weight: normal;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-required-checkboxes.js",
+		"translations.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "choose-three-skills",
+			"title": "Choose three skills",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Require Exactly 3 Selections code 1",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "choose-three-skills/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\" src=\"../define.js\"></script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "choose-three-skills/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes required=\"3\">\n  <fieldset>\n    <legend>Choose your top 3 skills</legend>\n    <div>\n      <label>\n        <input type=\"checkbox\" name=\"skills[]\" value=\"js\" />\n        JavaScript </label\n      ><!-- options continue -->\n    </div>\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes required=&quot;3&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Choose your top 3 skills&lt;/legend&gt;\n    &lt;div&gt;\n      &lt;label&gt;\n        &lt;input type=&quot;checkbox&quot; name=&quot;skills[]&quot; value=&quot;js&quot; /&gt;\n        JavaScript &lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/div&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"html": "<form id=\"form1\">\n\t<form-required-checkboxes required=\"3\">\n\t\t<fieldset>\n\t\t\t<legend>Choose your top 3 skills</legend>\n\t\t\t<div>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"skills[]\" value=\"js\" />\n\t\t\t\t\tJavaScript </label\n\t\t\t\t><!-- options continue -->\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"skills[]\" value=\"py\" />\n\t\t\t\t\tPython\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"skills[]\" value=\"java\" />\n\t\t\t\t\tJava\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"skills[]\" value=\"go\" />\n\t\t\t\t\tGo\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"skills[]\" value=\"rust\" />\n\t\t\t\t\tRust\n\t\t\t\t</label>\n\t\t\t</div>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<p class=\"form-result\" role=\"status\" hidden=\"\">\n\t\tValid selections. This demo hasn’t sent your data.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "native-validation",
+			"title": "Include a required native field",
+			"description": "<p>\n\tSubmit with an empty email field: the browser reports that field’s native\n\terror before the group’s submit handler runs. Enter a valid email address\n\tand submit again to check the selection count.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Required native field code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "native-validation/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "native-validation/example.html",
+					"language": "html",
+					"code": "<label>\n  Email address\n  <input type=\"email\" required=\"\" name=\"email\" />\n</label>\n<form-required-checkboxes required=\"3\">\n  <fieldset>\n    <legend>Choose 3 preferences</legend>\n    <div>\n      <label\n        ><input type=\"checkbox\" name=\"prefs[]\" value=\"1\" /> Option\n        1</label\n      ><!-- options continue -->\n    </div>\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "&lt;label&gt;\n  Email address\n  &lt;input type=&quot;email&quot; required=&quot;&quot; name=&quot;email&quot; /&gt;\n&lt;/label&gt;\n<mark>&lt;form-required-checkboxes required=&quot;3&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Choose 3 preferences&lt;/legend&gt;\n    &lt;div&gt;\n      &lt;label\n        &gt;&lt;input type=&quot;checkbox&quot; name=&quot;prefs[]&quot; value=&quot;1&quot; /&gt; Option\n        1&lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/div&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"html": "<form id=\"form7\">\n\t<label>\n\t\tEmail address\n\t\t<input type=\"email\" required=\"\" name=\"email\" />\n\t</label>\n\t<form-required-checkboxes required=\"3\">\n\t\t<fieldset>\n\t\t\t<legend>Choose 3 preferences</legend>\n\t\t\t<div>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"checkbox\" name=\"prefs[]\" value=\"1\" /> Option\n\t\t\t\t\t1</label\n\t\t\t\t><!-- options continue -->\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"checkbox\" name=\"prefs[]\" value=\"2\" /> Option\n\t\t\t\t\t2</label\n\t\t\t\t>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"checkbox\" name=\"prefs[]\" value=\"3\" /> Option\n\t\t\t\t\t3</label\n\t\t\t\t>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"checkbox\" name=\"prefs[]\" value=\"4\" /> Option\n\t\t\t\t\t4</label\n\t\t\t\t>\n\t\t\t\t<label\n\t\t\t\t\t><input type=\"checkbox\" name=\"prefs[]\" value=\"5\" /> Option\n\t\t\t\t\t5</label\n\t\t\t\t>\n\t\t\t</div>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<p class=\"form-result\" role=\"status\" hidden=\"\">\n\t\tValid selections. This demo hasn’t sent your data.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "require-two-to-four",
+			"title": "Choose two through four interests",
+			"description": "<p><code>required=\"2-4\"</code> accepts two, three, or four selections.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Require 2-4 Selections code 2",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "require-two-to-four/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "require-two-to-four/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes required=\"2-4\">\n  <fieldset>\n    <legend>Select 2-4 interests</legend>\n    <div>\n      <label>\n        <input type=\"checkbox\" name=\"interests[]\" value=\"music\" />\n        Music </label\n      ><!-- options continue -->\n    </div>\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes required=&quot;2-4&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Select 2-4 interests&lt;/legend&gt;\n    &lt;div&gt;\n      &lt;label&gt;\n        &lt;input type=&quot;checkbox&quot; name=&quot;interests[]&quot; value=&quot;music&quot; /&gt;\n        Music &lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/div&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"html": "<form id=\"form2\">\n\t<form-required-checkboxes required=\"2-4\">\n\t\t<fieldset>\n\t\t\t<legend>Select 2-4 interests</legend>\n\t\t\t<div>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"interests[]\" value=\"music\" />\n\t\t\t\t\tMusic </label\n\t\t\t\t><!-- options continue -->\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"interests[]\" value=\"sports\" />\n\t\t\t\t\tSports\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"interests[]\" value=\"reading\" />\n\t\t\t\t\tReading\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"interests[]\" value=\"gaming\" />\n\t\t\t\t\tGaming\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"interests[]\" value=\"cooking\" />\n\t\t\t\t\tCooking\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"interests[]\" value=\"travel\" />\n\t\t\t\t\tTravel\n\t\t\t\t</label>\n\t\t\t</div>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<p class=\"form-result\" role=\"status\" hidden=\"\">\n\t\tValid selections. This demo hasn’t sent your data.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "optional-maximum",
+			"title": "Choose up to three toppings",
+			"description": "<p>\n\t<code>required=\"0-3\"</code> accepts no selections. Selecting more than three\n\tprevents submission.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Up to 3 Selections (Optional) code 3",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "optional-maximum/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "optional-maximum/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes required=\"0-3\">\n  <fieldset>\n    <legend>Choose up to 3 toppings</legend>\n    <div>\n      <label>\n        <input\n          type=\"checkbox\"\n          name=\"toppings[]\"\n          value=\"pepperoni\"\n        />\n        Pepperoni </label\n      ><!-- options continue -->\n    </div>\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes required=&quot;0-3&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Choose up to 3 toppings&lt;/legend&gt;\n    &lt;div&gt;\n      &lt;label&gt;\n        &lt;input\n          type=&quot;checkbox&quot;\n          name=&quot;toppings[]&quot;\n          value=&quot;pepperoni&quot;\n        /&gt;\n        Pepperoni &lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/div&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"html": "<form id=\"form3\">\n\t<form-required-checkboxes required=\"0-3\">\n\t\t<fieldset>\n\t\t\t<legend>Choose up to 3 toppings</legend>\n\t\t\t<div>\n\t\t\t\t<label>\n\t\t\t\t\t<input\n\t\t\t\t\t\ttype=\"checkbox\"\n\t\t\t\t\t\tname=\"toppings[]\"\n\t\t\t\t\t\tvalue=\"pepperoni\"\n\t\t\t\t\t/>\n\t\t\t\t\tPepperoni </label\n\t\t\t\t><!-- options continue -->\n\t\t\t\t<label>\n\t\t\t\t\t<input\n\t\t\t\t\t\ttype=\"checkbox\"\n\t\t\t\t\t\tname=\"toppings[]\"\n\t\t\t\t\t\tvalue=\"mushrooms\"\n\t\t\t\t\t/>\n\t\t\t\t\tMushrooms\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"toppings[]\" value=\"olives\" />\n\t\t\t\t\tOlives\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"toppings[]\" value=\"onions\" />\n\t\t\t\t\tOnions\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"toppings[]\" value=\"peppers\" />\n\t\t\t\t\tPeppers\n\t\t\t\t</label>\n\t\t\t</div>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<p class=\"form-result\" role=\"status\" hidden=\"\">\n\t\tValid selections. This demo hasn’t sent your data.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "custom-messages",
+			"title": "Match your application’s vocabulary",
+			"description": "<p>\n\tSet <code>notice-message</code> and <code>error-message</code> for one\n\tgroup. These complete phrases refer to colors rather than generic choices.\n\tTokens follow the current limits. For the full precedence rules, see\n\t<a\n\t\thref=\"https://github.com/aarongustafson/form-required-checkboxes/blob/main/README.md#localization\"\n\t\t>localization</a\n\t>.\n</p>\n<p>\n\tThe legacy <code>notice</code> and <code>error</code>\n\tattributes and properties are deprecated and will be removed in a future\n\tmajor release. Use the\n\t<code>*-message</code> attributes shown here (or their\n\t<code>noticeMessage</code> and <code>errorMessage</code>\n\tproperties), or move page-wide strings to\n\t<a href=\"#shared-messages\">shared JSON configuration</a>. Remove legacy\n\toverrides when using shared messages; otherwise, they still take precedence.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom Notice and Error Messages code 4",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "custom-messages/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "custom-messages/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes\n  required=\"3\"\n  notice-message=\"Pick exactly {n} colors you like\"\n  error-message=\"You must select exactly {n} colors\"\n>\n  <fieldset>\n    <legend>Favorite colors (choose exactly 3)</legend>\n    <div>\n      <label>\n        <input type=\"checkbox\" name=\"colors[]\" value=\"red\" />\n        Red </label\n      ><!-- options continue -->\n    </div>\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes\n  required=&quot;3&quot;\n  notice-message=&quot;Pick exactly {n} colors you like&quot;\n  error-message=&quot;You must select exactly {n} colors&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Favorite colors (choose exactly 3)&lt;/legend&gt;\n    &lt;div&gt;\n      &lt;label&gt;\n        &lt;input type=&quot;checkbox&quot; name=&quot;colors[]&quot; value=&quot;red&quot; /&gt;\n        Red &lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/div&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"html": "<form id=\"form4\">\n\t<form-required-checkboxes\n\t\trequired=\"3\"\n\t\tnotice-message=\"Pick exactly {n} colors you like\"\n\t\terror-message=\"You must select exactly {n} colors\"\n\t>\n\t\t<fieldset>\n\t\t\t<legend>Favorite colors (choose exactly 3)</legend>\n\t\t\t<div>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"colors[]\" value=\"red\" />\n\t\t\t\t\tRed </label\n\t\t\t\t><!-- options continue -->\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"colors[]\" value=\"blue\" />\n\t\t\t\t\tBlue\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"colors[]\" value=\"green\" />\n\t\t\t\t\tGreen\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"colors[]\" value=\"yellow\" />\n\t\t\t\t\tYellow\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"colors[]\" value=\"purple\" />\n\t\t\t\t\tPurple\n\t\t\t\t</label>\n\t\t\t</div>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<p class=\"form-result\" role=\"status\" hidden=\"\">\n\t\tValid selections. This demo hasn’t sent your data.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "shared-messages",
+			"title": "Share wording across groups",
+			"description": "<p>\n\tOne authored JSON script supplies page defaults. These two groups share a\n\trange message; the second overrides only its notice. Missing rules retain\n\ttheir fallback messages. Changing the JSON takes effect when you call\n\t<code>refresh()</code>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Shared checkbox messages code",
+				"live": "Live example"
+			},
+			"live": { "html": "shared-messages/example.html" },
+			"sources": [
+				{
+					"file": "shared-messages/example.html",
+					"language": "html",
+					"code": "<script type=\"application/json\" data-form-required-checkboxes-config=\"\">\n  {\n    \"notice-message\": {\n      \"range\": \"Choose {min}–{max} options.\"\n    }\n  }\n</script>\n<form-required-checkboxes required=\"1-2\">\n  <fieldset>\n    <legend>Choose 1–2 meeting days</legend>\n    <label\n      ><input type=\"checkbox\" name=\"meeting-days\" value=\"mon\" />\n      Monday</label\n    ><!-- options continue -->\n  </fieldset>\n</form-required-checkboxes>\n<form-required-checkboxes\n  required=\"1-2\"\n  notice-message=\"Choose {min}–{max} support channels.\"\n>\n  <fieldset>\n    <legend>Choose 1–2 support channels</legend>\n    <label\n      ><input type=\"checkbox\" name=\"support\" value=\"email\" /> Email</label\n    ><!-- options continue -->\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "&lt;script type=&quot;application/json&quot; data-form-required-checkboxes-config=&quot;&quot;&gt;\n  {\n    &quot;notice-message&quot;: {\n      &quot;range&quot;: &quot;Choose {min}–{max} options.&quot;\n    }\n  }\n&lt;/script&gt;\n<mark>&lt;form-required-checkboxes required=&quot;1-2&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Choose 1–2 meeting days&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;meeting-days&quot; value=&quot;mon&quot; /&gt;\n      Monday&lt;/label\n    &gt;&lt;!-- options continue --&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>\n<mark>&lt;form-required-checkboxes\n  required=&quot;1-2&quot;\n  notice-message=&quot;Choose {min}–{max} support channels.&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Choose 1–2 support channels&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;support&quot; value=&quot;email&quot; /&gt; Email&lt;/label\n    &gt;&lt;!-- options continue --&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<script type=\"application/json\" data-form-required-checkboxes-config=\"\">\n\t{\n\t\t\"notice-message\": {\n\t\t\t\"range\": \"Choose {min}–{max} options.\"\n\t\t}\n\t}\n</script>\n<form-required-checkboxes required=\"1-2\">\n\t<fieldset>\n\t\t<legend>Choose 1–2 meeting days</legend>\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"meeting-days\" value=\"mon\" />\n\t\t\tMonday</label\n\t\t><!-- options continue -->\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"meeting-days\" value=\"tue\" />\n\t\t\tTuesday</label\n\t\t>\n\t</fieldset>\n</form-required-checkboxes>\n<form-required-checkboxes\n\trequired=\"1-2\"\n\tnotice-message=\"Choose {min}–{max} support channels.\"\n>\n\t<fieldset>\n\t\t<legend>Choose 1–2 support channels</legend>\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"support\" value=\"email\" /> Email</label\n\t\t><!-- options continue -->\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"support\" value=\"chat\" /> Chat</label\n\t\t>\n\t</fieldset>\n</form-required-checkboxes>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "live-state",
+			"title": "Read state and update limits",
+			"description": "<p>\n\tUse the read-only <code>checkedCount</code>, <code>valid</code>, and\n\t<code>enhanced</code> properties instead of inspecting generated markup. A\n\tchange event reports changed outcomes, without exposing selected values.\n\tUpdating <code>required</code> preserves selections and focus; setters don’t\n\tdispatch that event.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Checkbox state integration code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "live-state/example.html",
+				"behavior": {
+					"file": "live-state/behavior.js",
+					"export": "mount"
+				}
+			},
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\" src=\"../define.js\"></script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "live-state/example.html",
+					"language": "html",
+					"code": "<form>\n  <form-required-checkboxes id=\"state-group\" required=\"1-2\">\n    <fieldset>\n      <legend>Choose 1–2 skills, or allow up to three</legend>\n      <label\n        ><input\n          type=\"checkbox\"\n          name=\"state-skills\"\n          value=\"html\"\n          checked=\"\"\n        />\n        HTML</label\n      ><!-- options continue -->\n    </fieldset>\n  </form-required-checkboxes>\n  <p\n    id=\"group-state\"\n    role=\"status\"\n    data-message=\"{count} selected. {validity}\"\n    data-valid-message=\"Within the limits.\"\n    data-invalid-message=\"Adjust your selection.\"\n    hidden=\"\"\n  ></p>\n  <button type=\"button\" data-allow-three=\"\" disabled>\n    Allow up to three\n  </button>\n  <button type=\"reset\">Reset selections</button>\n</form>",
+					"marked": "&lt;form&gt;\n  <mark>&lt;form-required-checkboxes id=&quot;state-group&quot; required=&quot;1-2&quot;&gt;</mark>\n    &lt;fieldset&gt;\n      &lt;legend&gt;Choose 1–2 skills, or allow up to three&lt;/legend&gt;\n      &lt;label\n        &gt;&lt;input\n          type=&quot;checkbox&quot;\n          name=&quot;state-skills&quot;\n          value=&quot;html&quot;\n          checked=&quot;&quot;\n        /&gt;\n        HTML&lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/fieldset&gt;\n  <mark>&lt;/form-required-checkboxes&gt;</mark>\n  &lt;p\n    id=&quot;group-state&quot;\n    role=&quot;status&quot;\n    data-message=&quot;{count} selected. {validity}&quot;\n    data-valid-message=&quot;Within the limits.&quot;\n    data-invalid-message=&quot;Adjust your selection.&quot;\n    hidden=&quot;&quot;\n  &gt;&lt;/p&gt;\n  &lt;button type=&quot;button&quot; data-allow-three=&quot;&quot; disabled&gt;\n    Allow up to three\n  &lt;/button&gt;\n  &lt;button type=&quot;reset&quot;&gt;Reset selections&lt;/button&gt;\n&lt;/form&gt;"
+				},
+				{
+					"file": "live-state/behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const group = root.querySelector('#state-group');\n  const output = root.querySelector('#group-state');\n  const allow = root.querySelector('[data-allow-three]');\n  const initial = { text: output.textContent, hidden: output.hidden };\n  const controller = new AbortController();\n  const options = { signal: controller.signal };\n  const showState = () => {\n    const validity = group.valid\n      ? output.dataset.validMessage\n      : output.dataset.invalidMessage;\n    output.textContent = output.dataset.message\n      .replace('{count}', String(group.checkedCount))\n      .replace('{validity}', validity);\n    output.hidden = false;\n  };\n  group.addEventListener(\n    'form-required-checkboxes:change',\n    showState,\n    options,\n  );\n  allow.disabled = true;\n  const ready = () => {\n    if (controller.signal.aborted || !group.refresh()) return;\n    allow.disabled = false;\n    showState();\n  };\n  const registry = (root.ownerDocument ?? root).defaultView.customElements;\n  if (registry.get('form-required-checkboxes')) ready();\n  else registry.whenDefined('form-required-checkboxes').then(ready);\n  allow.addEventListener(\n    'click',\n    () => {\n      group.required = '1-3';\n      showState();\n    },\n    options,\n  );\n  return () => {\n    controller.abort();\n    allow.disabled = true;\n    output.textContent = initial.text;\n    output.hidden = initial.hidden;\n  };\n}",
+					"marked": "<mark>export function mount(root) {\n  const group = root.querySelector('#state-group');\n  const output = root.querySelector('#group-state');\n  const allow = root.querySelector('[data-allow-three]');\n  const initial = { text: output.textContent, hidden: output.hidden };\n  const controller = new AbortController();\n  const options = { signal: controller.signal };\n  const showState = () =&gt; {\n    const validity = group.valid\n      ? output.dataset.validMessage\n      : output.dataset.invalidMessage;\n    output.textContent = output.dataset.message\n      .replace('{count}', String(group.checkedCount))\n      .replace('{validity}', validity);\n    output.hidden = false;\n  };\n  group.addEventListener(\n    'form-required-checkboxes:change',\n    showState,\n    options,\n  );\n  allow.disabled = true;\n  const ready = () =&gt; {\n    if (controller.signal.aborted || !group.refresh()) return;\n    allow.disabled = false;\n    showState();\n  };\n  const registry = (root.ownerDocument ?? root).defaultView.customElements;\n  if (registry.get('form-required-checkboxes')) ready();\n  else registry.whenDefined('form-required-checkboxes').then(ready);\n  allow.addEventListener(\n    'click',\n    () =&gt; {\n      group.required = '1-3';\n      showState();\n    },\n    options,\n  );\n  return () =&gt; {\n    controller.abort();\n    allow.disabled = true;\n    output.textContent = initial.text;\n    output.hidden = initial.hidden;\n  };\n}</mark>"
+				}
+			],
+			"html": "<form>\n\t<form-required-checkboxes id=\"state-group\" required=\"1-2\">\n\t\t<fieldset>\n\t\t\t<legend>Choose 1–2 skills, or allow up to three</legend>\n\t\t\t<label\n\t\t\t\t><input\n\t\t\t\t\ttype=\"checkbox\"\n\t\t\t\t\tname=\"state-skills\"\n\t\t\t\t\tvalue=\"html\"\n\t\t\t\t\tchecked=\"\"\n\t\t\t\t/>\n\t\t\t\tHTML</label\n\t\t\t><!-- options continue -->\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"state-skills\" value=\"css\" />\n\t\t\t\tCSS</label\n\t\t\t>\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"state-skills\" value=\"js\" />\n\t\t\t\tJavaScript</label\n\t\t\t>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<p\n\t\tid=\"group-state\"\n\t\trole=\"status\"\n\t\tdata-message=\"{count} selected. {validity}\"\n\t\tdata-valid-message=\"Within the limits.\"\n\t\tdata-invalid-message=\"Adjust your selection.\"\n\t\thidden=\"\"\n\t></p>\n\t<button type=\"button\" data-allow-three=\"\" disabled>\n\t\tAllow up to three\n\t</button>\n\t<button type=\"reset\">Reset selections</button>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst group = root.querySelector('#state-group');\n\tconst output = root.querySelector('#group-state');\n\tconst allow = root.querySelector('[data-allow-three]');\n\tconst initial = { text: output.textContent, hidden: output.hidden };\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst showState = () => {\n\t\tconst validity = group.valid\n\t\t\t? output.dataset.validMessage\n\t\t\t: output.dataset.invalidMessage;\n\t\toutput.textContent = output.dataset.message\n\t\t\t.replace('{count}', String(group.checkedCount))\n\t\t\t.replace('{validity}', validity);\n\t\toutput.hidden = false;\n\t};\n\tgroup.addEventListener(\n\t\t'form-required-checkboxes:change',\n\t\tshowState,\n\t\toptions,\n\t);\n\tallow.disabled = true;\n\tconst ready = () => {\n\t\tif (controller.signal.aborted || !group.refresh()) return;\n\t\tallow.disabled = false;\n\t\tshowState();\n\t};\n\tconst registry = (root.ownerDocument ?? root).defaultView.customElements;\n\tif (registry.get('form-required-checkboxes')) ready();\n\telse registry.whenDefined('form-required-checkboxes').then(ready);\n\tallow.addEventListener(\n\t\t'click',\n\t\t() => {\n\t\t\tgroup.required = '1-3';\n\t\t\tshowState();\n\t\t},\n\t\toptions,\n\t);\n\treturn () => {\n\t\tcontroller.abort();\n\t\tallow.disabled = true;\n\t\toutput.textContent = initial.text;\n\t\toutput.hidden = initial.hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./live-state/behavior.js"
+		},
+		{
+			"id": "spanish-messages",
+			"title": "Spanish (Español)",
+			"description": "<p>\n\tThese whole-phrase templates inherit Spanish from their live example’s\n\tcontainer.\n</p>\n",
+			"lang": "es",
+			"dir": "ltr",
+			"labels": {
+				"code": "Código del ejemplo en español",
+				"live": "Ejemplo en vivo"
+			},
+			"live": {
+				"html": "spanish-messages/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "spanish-messages/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes\n  required=\"2-4\"\n  notice-message=\"Elija entre {min} y {max} de la lista\"\n  error-message=\"Debe elegir entre {min} y {max} opciones\"\n>\n  <fieldset>\n    <legend>Opciones (elige de 2 a 4)</legend>\n    <div>\n      <label>\n        <input type=\"checkbox\" name=\"opciones[]\" value=\"1\" />\n        Opción 1 </label\n      ><!-- options continue -->\n    </div>\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes\n  required=&quot;2-4&quot;\n  notice-message=&quot;Elija entre {min} y {max} de la lista&quot;\n  error-message=&quot;Debe elegir entre {min} y {max} opciones&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Opciones (elige de 2 a 4)&lt;/legend&gt;\n    &lt;div&gt;\n      &lt;label&gt;\n        &lt;input type=&quot;checkbox&quot; name=&quot;opciones[]&quot; value=&quot;1&quot; /&gt;\n        Opción 1 &lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/div&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"html": "<form id=\"form5\">\n\t<form-required-checkboxes\n\t\trequired=\"2-4\"\n\t\tnotice-message=\"Elija entre {min} y {max} de la lista\"\n\t\terror-message=\"Debe elegir entre {min} y {max} opciones\"\n\t>\n\t\t<fieldset>\n\t\t\t<legend>Opciones (elige de 2 a 4)</legend>\n\t\t\t<div>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"opciones[]\" value=\"1\" />\n\t\t\t\t\tOpción 1 </label\n\t\t\t\t><!-- options continue -->\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"opciones[]\" value=\"2\" />\n\t\t\t\t\tOpción 2\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"opciones[]\" value=\"3\" />\n\t\t\t\t\tOpción 3\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"opciones[]\" value=\"4\" />\n\t\t\t\t\tOpción 4\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"opciones[]\" value=\"5\" />\n\t\t\t\t\tOpción 5\n\t\t\t\t</label>\n\t\t\t</div>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Enviar</button>\n\t<button type=\"reset\">Restablecer</button>\n\t<p class=\"form-result\" role=\"status\" lang=\"es\" hidden=\"\">\n\t\tSelecciones válidas. Esta demostración no ha enviado tus datos.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "french-messages",
+			"title": "French (Français)",
+			"description": "<p>\n\tHere, <code>{n}</code> represents the exact count; the live example’s\n\tcontainer supplies French.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Code de l’exemple en français",
+				"live": "Exemple interactif"
+			},
+			"live": {
+				"html": "french-messages/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "french-messages/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes\n  required=\"3\"\n  notice-message=\"Choisissez {n} de la liste\"\n  error-message=\"Vous devez choisir exactement {n} options\"\n>\n  <fieldset>\n    <legend>Choix (choisissez-en 3)</legend>\n    <div>\n      <label>\n        <input type=\"checkbox\" name=\"choix[]\" value=\"1\" />\n        Choix 1 </label\n      ><!-- options continue -->\n    </div>\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes\n  required=&quot;3&quot;\n  notice-message=&quot;Choisissez {n} de la liste&quot;\n  error-message=&quot;Vous devez choisir exactement {n} options&quot;\n&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Choix (choisissez-en 3)&lt;/legend&gt;\n    &lt;div&gt;\n      &lt;label&gt;\n        &lt;input type=&quot;checkbox&quot; name=&quot;choix[]&quot; value=&quot;1&quot; /&gt;\n        Choix 1 &lt;/label\n      &gt;&lt;!-- options continue --&gt;\n    &lt;/div&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"html": "<form id=\"form6\">\n\t<form-required-checkboxes\n\t\trequired=\"3\"\n\t\tnotice-message=\"Choisissez {n} de la liste\"\n\t\terror-message=\"Vous devez choisir exactement {n} options\"\n\t>\n\t\t<fieldset>\n\t\t\t<legend>Choix (choisissez-en 3)</legend>\n\t\t\t<div>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"choix[]\" value=\"1\" />\n\t\t\t\t\tChoix 1 </label\n\t\t\t\t><!-- options continue -->\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"choix[]\" value=\"2\" />\n\t\t\t\t\tChoix 2\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"choix[]\" value=\"3\" />\n\t\t\t\t\tChoix 3\n\t\t\t\t</label>\n\t\t\t\t<label>\n\t\t\t\t\t<input type=\"checkbox\" name=\"choix[]\" value=\"4\" />\n\t\t\t\t\tChoix 4\n\t\t\t\t</label>\n\t\t\t</div>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Soumettre</button>\n\t<button type=\"reset\">Réinitialiser</button>\n\t<p class=\"form-result\" role=\"status\" lang=\"fr\" hidden=\"\">\n\t\tChoix valides. Cette démonstration n’a pas envoyé vos données.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "manual-registration",
+			"title": "Manual registration",
+			"description": "<p>\n\tThe class-only import doesn’t register the element. Call\n\t<code>customElements.define()</code> once before using it.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Manual registration code 1",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "esm/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "esm/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { FormRequiredCheckboxesElement } from 'https://esm.sh/@aarongustafson/form-required-checkboxes@3.4.1/form-required-checkboxes.js?bundle&target=es2022';\n\n  if (!customElements.get('form-required-checkboxes')) {\n    customElements.define(\n      'form-required-checkboxes',\n      FormRequiredCheckboxesElement,\n    );\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormRequiredCheckboxesElement } from 'https://esm.sh/@aarongustafson/form-required-checkboxes@3.4.1/form-required-checkboxes.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-required-checkboxes')) {\n    customElements.define(\n      'form-required-checkboxes',\n      FormRequiredCheckboxesElement,\n    );\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "esm/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes required=\"2-3\">\n  <fieldset>\n    <legend>Select 2 or 3 toppings</legend>\n    <label\n      ><input type=\"checkbox\" name=\"toppings\" value=\"pepperoni\" />\n      Pepperoni</label\n    ><!-- options continue -->\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes required=&quot;2-3&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Select 2 or 3 toppings&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;toppings&quot; value=&quot;pepperoni&quot; /&gt;\n      Pepperoni&lt;/label\n    &gt;&lt;!-- options continue --&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<form>\n\t<form-required-checkboxes required=\"2-3\">\n\t\t<fieldset>\n\t\t\t<legend>Select 2 or 3 toppings</legend>\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"pepperoni\" />\n\t\t\t\tPepperoni</label\n\t\t\t><!-- options continue -->\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"mushroom\" />\n\t\t\t\tMushroom</label\n\t\t\t>\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"olive\" />\n\t\t\t\tOlive</label\n\t\t\t>\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"onion\" />\n\t\t\t\tOnion</label\n\t\t\t>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<p class=\"form-result\" role=\"status\" hidden=\"\">\n\t\tValid selections. This demo hasn’t sent your data.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		},
+		{
+			"id": "guarded-registration",
+			"title": "Guarded registration",
+			"description": "<p>\n\tImporting <code>define.js</code> registers the element when supported.\n\tCalling its helper again is safe.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Guarded registration code 1",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "unpkg/example.html",
+				"behavior": { "file": "form-behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "unpkg/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineFormRequiredCheckboxes } from 'https://unpkg.com/@aarongustafson/form-required-checkboxes@latest/define.js?module';\n\n  defineFormRequiredCheckboxes();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineFormRequiredCheckboxes } from 'https://unpkg.com/@aarongustafson/form-required-checkboxes@latest/define.js?module';\n\n  defineFormRequiredCheckboxes();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "unpkg/example.html",
+					"language": "html",
+					"code": "<form-required-checkboxes required=\"2-3\">\n  <fieldset>\n    <legend>Select 2 or 3 toppings</legend>\n    <label\n      ><input type=\"checkbox\" name=\"toppings\" value=\"pepperoni\" />\n      Pepperoni</label\n    ><!-- options continue -->\n  </fieldset>\n</form-required-checkboxes>",
+					"marked": "<mark>&lt;form-required-checkboxes required=&quot;2-3&quot;&gt;</mark>\n  &lt;fieldset&gt;\n    &lt;legend&gt;Select 2 or 3 toppings&lt;/legend&gt;\n    &lt;label\n      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;toppings&quot; value=&quot;pepperoni&quot; /&gt;\n      Pepperoni&lt;/label\n    &gt;&lt;!-- options continue --&gt;\n  &lt;/fieldset&gt;\n<mark>&lt;/form-required-checkboxes&gt;</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<form>\n\t<form-required-checkboxes required=\"2-3\">\n\t\t<fieldset>\n\t\t\t<legend>Select 2 or 3 toppings</legend>\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"pepperoni\" />\n\t\t\t\tPepperoni</label\n\t\t\t><!-- options continue -->\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"mushroom\" />\n\t\t\t\tMushroom</label\n\t\t\t>\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"olive\" />\n\t\t\t\tOlive</label\n\t\t\t>\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"toppings\" value=\"onion\" />\n\t\t\t\tOnion</label\n\t\t\t>\n\t\t</fieldset>\n\t</form-required-checkboxes>\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<p class=\"form-result\" role=\"status\" hidden=\"\">\n\t\tValid selections. This demo hasn’t sent your data.\n\t</p>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst controller = new AbortController();\n\tconst options = { signal: controller.signal };\n\tconst results = [...root.querySelectorAll('.form-result')].map((result) => [\n\t\tresult,\n\t\tresult.hidden,\n\t]);\n\troot.addEventListener(\n\t\t'submit',\n\t\t(event) => {\n\t\t\tconst form = event.target;\n\t\t\tconst result = form.querySelector('.form-result');\n\t\t\tif (event.defaultPrevented || !result) return;\n\t\t\tevent.preventDefault();\n\t\t\tif (\n\t\t\t\t!form.checkValidity() ||\n\t\t\t\t[...form.querySelectorAll('form-required-checkboxes')].some(\n\t\t\t\t\t(group) => !group.matches(':defined'),\n\t\t\t\t)\n\t\t\t)\n\t\t\t\treturn;\n\t\t\tresult.hidden = false;\n\t\t},\n\t\toptions,\n\t);\n\tfor (const type of ['reset', 'input']) {\n\t\troot.addEventListener(\n\t\t\ttype,\n\t\t\t(event) => {\n\t\t\t\tconst result = event.target\n\t\t\t\t\t.closest('form')\n\t\t\t\t\t?.querySelector('.form-result');\n\t\t\t\tif (result) result.hidden = true;\n\t\t\t},\n\t\t\toptions,\n\t\t);\n\t}\n\treturn () => {\n\t\tcontroller.abort();\n\t\tfor (const [result, hidden] of results) result.hidden = hidden;\n\t};\n}\n",
+			"behaviorPath": "../examples/./form-behavior.js"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"id": "custom-messages",
+	"title": "Match your application’s vocabulary",
+	"description": "custom-messages/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Custom Notice and Error Messages code 4",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "custom-messages/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "custom-messages/example.html",
+			"language": "html",
+			"include": ["L2-L13", "L30-L32"]
+		}
+	]
+}

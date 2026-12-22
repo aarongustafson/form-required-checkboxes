@@ -1,0 +1,34 @@
+<form id="form6">
+	<form-required-checkboxes
+		required="3"
+		notice-message="Choisissez {n} de la liste"
+		error-message="Vous devez choisir exactement {n} options"
+	>
+		<fieldset>
+			<legend>Choix (choisissez-en 3)</legend>
+			<div>
+				<label>
+					<input type="checkbox" name="choix[]" value="1" />
+					Choix 1 </label
+				><!-- options continue -->
+				<label>
+					<input type="checkbox" name="choix[]" value="2" />
+					Choix 2
+				</label>
+				<label>
+					<input type="checkbox" name="choix[]" value="3" />
+					Choix 3
+				</label>
+				<label>
+					<input type="checkbox" name="choix[]" value="4" />
+					Choix 4
+				</label>
+			</div>
+		</fieldset>
+	</form-required-checkboxes>
+	<button type="submit">Soumettre</button>
+	<button type="reset">Réinitialiser</button>
+	<p class="form-result" role="status" lang="fr" hidden="">
+		Choix valides. Cette démonstration n’a pas envoyé vos données.
+	</p>
+</form>

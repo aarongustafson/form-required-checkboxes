@@ -1,0 +1,28 @@
+{
+	"id": "live-state",
+	"title": "Read state and update limits",
+	"description": "live-state/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Checkbox state integration code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "live-state/example.html",
+		"behavior": { "file": "live-state/behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "registration.html",
+			"language": "html",
+			"registration": true
+		},
+		{
+			"file": "live-state/example.html",
+			"language": "html",
+			"include": ["L1-L13", "L22-L36"]
+		},
+		{ "file": "live-state/behavior.js", "language": "javascript" }
+	]
+}

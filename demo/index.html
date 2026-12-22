@@ -7,16 +7,12 @@
 		<link rel="stylesheet" href="./demo-shell.css" />
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
-	<body
-		data-demo-page="full"
-		data-demo-variant="groups"
-		data-syntax-theme="github"
-	>
+	<body data-demo-page="full" data-syntax-theme="github">
 		<a class="skip-link" href="#main">Skip to examples</a>
 		<header>
 			<p class="eyebrow">Web component / Examples</p>
 			<h1>&lt;form-required-checkboxes&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				Require an exact count, a range, or an optional maximum of
 				native checkbox selections. See the
 				<a
@@ -24,7 +20,7 @@
 					>README</a
 				>
 				for installation and API documentation.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/form-required-checkboxes/blob/main/README.md"
@@ -68,26 +64,24 @@
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
 		</header>
-
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				hidden
 			></p>
-
 			<p class="note">
 				The checkboxes work before enhancement. Selection-count
 				validation needs JavaScript; if the module doesn’t load, follow
 				the limits in each legend. Applications must also validate
 				selections on the server.
 			</p>
-			<!-- Exact Number Example -->
-			<section id="exact-count">
+
+			<section class="demo-section" id="exact-count">
 				<h2>Require an exact count</h2>
 				<p>
 					Set <code>required="3"</code> on the component to require
@@ -108,9 +102,9 @@
 					validation runs. See
 					<a href="#native-validation">the required-email example</a>.
 				</p>
-
-				<div class="demo-section" id="choose-three-skills">
+				<section class="demo-section" id="choose-three-skills">
 					<h3>Choose three skills</h3>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -121,15 +115,20 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Require Exactly 3 Selections code 1"
 									tabindex="0"
-								><code><mark>&lt;script type="module" src="../define.js"&gt;&lt;/script&gt;</mark>
+									aria-label="Require Exactly 3 Selections code 1"
+									data-language="html"
+								><code><mark>&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>
 
-<mark>&lt;form-required-checkboxes required="3"&gt;</mark>
+<mark>&lt;form-required-checkboxes required=&quot;3&quot;&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Choose your top 3 skills&lt;/legend&gt;
-    &lt;label&gt; &lt;input type="checkbox" name="skills[]" value="js"&gt; JavaScript &lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;div&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;checkbox&quot; name=&quot;skills[]&quot; value=&quot;js&quot; /&gt;
+        JavaScript &lt;/label
+      &gt;&lt;!-- options continue --&gt;
+    &lt;/div&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 							</micro-lighter>
@@ -148,8 +147,8 @@
 														name="skills[]"
 														value="js"
 													/>
-													JavaScript
-												</label>
+													JavaScript </label
+												><!-- options continue -->
 												<label>
 													<input
 														type="checkbox"
@@ -187,7 +186,11 @@
 									</form-required-checkboxes>
 									<button type="submit">Submit</button>
 									<button type="reset">Reset</button>
-									<p class="form-result" role="status" hidden>
+									<p
+										class="form-result"
+										role="status"
+										hidden=""
+									>
 										Valid selections. This demo hasn’t sent
 										your data.
 									</p>
@@ -195,9 +198,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<!-- Native field validation -->
-				<div class="demo-section" id="native-validation">
+				</section>
+				<section class="demo-section" id="native-validation">
 					<h3>Include a required native field</h3>
 					<p>
 						Submit with an empty email field: the browser reports
@@ -205,6 +207,7 @@
 						handler runs. Enter a valid email address and submit
 						again to check the selection count.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -215,22 +218,24 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Required native field code"
 									tabindex="0"
-								><code>&lt;form&gt;
-  &lt;label&gt;
-    Email address
-    &lt;input type="email" required name="email"&gt;
-  &lt;/label&gt;
-  <mark>&lt;form-required-checkboxes required="3"&gt;</mark>
-    &lt;fieldset&gt;
-      &lt;legend&gt;Choose 3 preferences&lt;/legend&gt;
-      &lt;label&gt;&lt;input type="checkbox" name="prefs[]" value="1"&gt; Option 1&lt;/label&gt;
-      &lt;!-- options continue --&gt;
-    &lt;/fieldset&gt;
-  <mark>&lt;/form-required-checkboxes&gt;</mark>
-  &lt;button type="submit"&gt;Submit&lt;/button&gt;
-&lt;/form&gt;</code></pre>
+									aria-label="Required native field code"
+									data-language="html"
+								><code>&lt;label&gt;
+  Email address
+  &lt;input type=&quot;email&quot; required=&quot;&quot; name=&quot;email&quot; /&gt;
+&lt;/label&gt;
+<mark>&lt;form-required-checkboxes required=&quot;3&quot;&gt;</mark>
+  &lt;fieldset&gt;
+    &lt;legend&gt;Choose 3 preferences&lt;/legend&gt;
+    &lt;div&gt;
+      &lt;label
+        &gt;&lt;input type=&quot;checkbox&quot; name=&quot;prefs[]&quot; value=&quot;1&quot; /&gt; Option
+        1&lt;/label
+      &gt;&lt;!-- options continue --&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+<mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
@@ -239,7 +244,7 @@
 										Email address
 										<input
 											type="email"
-											required
+											required=""
 											name="email"
 										/>
 									</label>
@@ -256,7 +261,7 @@
 														value="1"
 													/>
 													Option 1</label
-												>
+												><!-- options continue -->
 												<label
 													><input
 														type="checkbox"
@@ -294,7 +299,11 @@
 									</form-required-checkboxes>
 									<button type="submit">Submit</button>
 									<button type="reset">Reset</button>
-									<p class="form-result" role="status" hidden>
+									<p
+										class="form-result"
+										role="status"
+										hidden=""
+									>
 										Valid selections. This demo hasn’t sent
 										your data.
 									</p>
@@ -302,23 +311,21 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Range Example -->
-			<section id="selection-limits">
+			<section class="demo-section" id="selection-limits">
 				<h2>Set selection limits</h2>
 				<p>
 					Use a range for a minimum and maximum, or start at zero when
 					selections are optional.
 				</p>
-
-				<div class="demo-section" id="require-two-to-four">
+				<section class="demo-section" id="require-two-to-four">
 					<h3>Choose two through four interests</h3>
 					<p>
 						<code>required="2-4"</code> accepts two, three, or four
 						selections.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -329,13 +336,18 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Require 2-4 Selections code 2"
 									tabindex="0"
-								><code><mark>&lt;form-required-checkboxes required="2-4"&gt;</mark>
+									aria-label="Require 2-4 Selections code 2"
+									data-language="html"
+								><code><mark>&lt;form-required-checkboxes required=&quot;2-4&quot;&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Select 2-4 interests&lt;/legend&gt;
-    &lt;label&gt; &lt;input type="checkbox" name="interests[]" value="music"&gt; Music &lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;div&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;checkbox&quot; name=&quot;interests[]&quot; value=&quot;music&quot; /&gt;
+        Music &lt;/label
+      &gt;&lt;!-- options continue --&gt;
+    &lt;/div&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 							</micro-lighter>
@@ -354,8 +366,8 @@
 														name="interests[]"
 														value="music"
 													/>
-													Music
-												</label>
+													Music </label
+												><!-- options continue -->
 												<label>
 													<input
 														type="checkbox"
@@ -401,7 +413,11 @@
 									</form-required-checkboxes>
 									<button type="submit">Submit</button>
 									<button type="reset">Reset</button>
-									<p class="form-result" role="status" hidden>
+									<p
+										class="form-result"
+										role="status"
+										hidden=""
+									>
 										Valid selections. This demo hasn’t sent
 										your data.
 									</p>
@@ -409,13 +425,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-				<div class="demo-section" id="optional-maximum">
+				</section>
+				<section class="demo-section" id="optional-maximum">
 					<h3>Choose up to three toppings</h3>
 					<p>
 						<code>required="0-3"</code> accepts no selections.
 						Selecting more than three prevents submission.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -426,13 +443,22 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Up to 3 Selections (Optional) code 3"
 									tabindex="0"
-								><code><mark>&lt;form-required-checkboxes required="0-3"&gt;</mark>
+									aria-label="Up to 3 Selections (Optional) code 3"
+									data-language="html"
+								><code><mark>&lt;form-required-checkboxes required=&quot;0-3&quot;&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Choose up to 3 toppings&lt;/legend&gt;
-    &lt;label&gt; &lt;input type="checkbox" name="toppings[]" value="pepperoni"&gt; Pepperoni &lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;div&gt;
+      &lt;label&gt;
+        &lt;input
+          type=&quot;checkbox&quot;
+          name=&quot;toppings[]&quot;
+          value=&quot;pepperoni&quot;
+        /&gt;
+        Pepperoni &lt;/label
+      &gt;&lt;!-- options continue --&gt;
+    &lt;/div&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 							</micro-lighter>
@@ -451,8 +477,8 @@
 														name="toppings[]"
 														value="pepperoni"
 													/>
-													Pepperoni
-												</label>
+													Pepperoni </label
+												><!-- options continue -->
 												<label>
 													<input
 														type="checkbox"
@@ -490,7 +516,11 @@
 									</form-required-checkboxes>
 									<button type="submit">Submit</button>
 									<button type="reset">Reset</button>
-									<p class="form-result" role="status" hidden>
+									<p
+										class="form-result"
+										role="status"
+										hidden=""
+									>
 										Valid selections. This demo hasn’t sent
 										your data.
 									</p>
@@ -498,10 +528,8 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Custom Messages Example -->
 			<section class="demo-section" id="custom-messages">
 				<h2>Match your application’s vocabulary</h2>
 				<p>
@@ -515,7 +543,6 @@
 						>localization</a
 					>.
 				</p>
-
 				<p>
 					The legacy <code>notice</code> and <code>error</code>
 					attributes and properties are deprecated and will be removed
@@ -538,16 +565,22 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Custom Notice and Error Messages code 4"
 								tabindex="0"
-							><code><mark>&lt;form-required-checkboxes&#32;
-  required="3" 
-  notice-message="Pick exactly {n} colors you like"
-  error-message="You must select exactly {n} colors"&gt;</mark>
+								aria-label="Custom Notice and Error Messages code 4"
+								data-language="html"
+							><code><mark>&lt;form-required-checkboxes
+  required=&quot;3&quot;
+  notice-message=&quot;Pick exactly {n} colors you like&quot;
+  error-message=&quot;You must select exactly {n} colors&quot;
+&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Favorite colors (choose exactly 3)&lt;/legend&gt;
-    &lt;label&gt; &lt;input type="checkbox" name="colors[]" value="red"&gt; Red &lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;div&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;checkbox&quot; name=&quot;colors[]&quot; value=&quot;red&quot; /&gt;
+        Red &lt;/label
+      &gt;&lt;!-- options continue --&gt;
+    &lt;/div&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 						</micro-lighter>
@@ -570,8 +603,8 @@
 													name="colors[]"
 													value="red"
 												/>
-												Red
-											</label>
+												Red </label
+											><!-- options continue -->
 											<label>
 												<input
 													type="checkbox"
@@ -609,7 +642,7 @@
 								</form-required-checkboxes>
 								<button type="submit">Submit</button>
 								<button type="reset">Reset</button>
-								<p class="form-result" role="status" hidden>
+								<p class="form-result" role="status" hidden="">
 									Valid selections. This demo hasn’t sent your
 									data.
 								</p>
@@ -618,7 +651,6 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="shared-messages">
 				<h2>Share wording across groups</h2>
 				<p>
@@ -628,6 +660,7 @@
 					Changing the JSON takes effect when you call
 					<code>refresh()</code>.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -638,28 +671,34 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Shared checkbox messages code"
 								tabindex="0"
-							><code><mark>&lt;script type="application/json" data-form-required-checkboxes-config&gt;
-{
-  "notice-message": { "range": "Choose {min}–{max} options." }
-}
-&lt;/script&gt;</mark>
-
-<mark>&lt;form-required-checkboxes required="1-2"&gt;</mark>
+								aria-label="Shared checkbox messages code"
+								data-language="html"
+							><code>&lt;script type=&quot;application/json&quot; data-form-required-checkboxes-config=&quot;&quot;&gt;
+  {
+    &quot;notice-message&quot;: {
+      &quot;range&quot;: &quot;Choose {min}–{max} options.&quot;
+    }
+  }
+&lt;/script&gt;
+<mark>&lt;form-required-checkboxes required=&quot;1-2&quot;&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Choose 1–2 meeting days&lt;/legend&gt;
-    &lt;label&gt;&lt;input type="checkbox" name="meeting-days" value="mon"&gt; Monday&lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;label
+      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;meeting-days&quot; value=&quot;mon&quot; /&gt;
+      Monday&lt;/label
+    &gt;&lt;!-- options continue --&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark>
-
-<mark>&lt;form-required-checkboxes required="1-2"
-  notice-message="Choose {min}–{max} support channels."&gt;</mark>
+<mark>&lt;form-required-checkboxes
+  required=&quot;1-2&quot;
+  notice-message=&quot;Choose {min}–{max} support channels.&quot;
+&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Choose 1–2 support channels&lt;/legend&gt;
-    &lt;label&gt;&lt;input type="checkbox" name="support" value="email"&gt; Email&lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;label
+      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;support&quot; value=&quot;email&quot; /&gt; Email&lt;/label
+    &gt;&lt;!-- options continue --&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 						</micro-lighter>
@@ -667,7 +706,7 @@
 						<div class="demo" data-demo-label="Live example">
 							<script
 								type="application/json"
-								data-form-required-checkboxes-config
+								data-form-required-checkboxes-config=""
 							>
 								{
 									"notice-message": {
@@ -685,7 +724,7 @@
 											value="mon"
 										/>
 										Monday</label
-									>
+									><!-- options continue -->
 									<label
 										><input
 											type="checkbox"
@@ -709,7 +748,7 @@
 											value="email"
 										/>
 										Email</label
-									>
+									><!-- options continue -->
 									<label
 										><input
 											type="checkbox"
@@ -724,7 +763,6 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="live-state">
 				<h2>Read state and update limits</h2>
 				<p>
@@ -735,6 +773,7 @@
 					Updating <code>required</code> preserves selections and
 					focus; setters don’t dispatch that event.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -742,48 +781,91 @@
 							class="code-panel"
 							language="html"
 							controls="copy"
-							data-label="HTML and JavaScript"
+							data-label="HTML"
 						>
 							<pre
-								aria-label="Checkbox state integration code"
 								tabindex="0"
-							><code>&lt;form&gt;
-  <mark>&lt;form-required-checkboxes id="state-group" required="1-2"&gt;</mark>
+								aria-label="Checkbox state integration code"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>
+
+&lt;form&gt;
+  <mark>&lt;form-required-checkboxes id=&quot;state-group&quot; required=&quot;1-2&quot;&gt;</mark>
     &lt;fieldset&gt;
       &lt;legend&gt;Choose 1–2 skills, or allow up to three&lt;/legend&gt;
-      &lt;label&gt;&lt;input type="checkbox" name="state-skills" value="html" checked&gt; HTML&lt;/label&gt;
-      &lt;!-- options continue --&gt;
+      &lt;label
+        &gt;&lt;input
+          type=&quot;checkbox&quot;
+          name=&quot;state-skills&quot;
+          value=&quot;html&quot;
+          checked=&quot;&quot;
+        /&gt;
+        HTML&lt;/label
+      &gt;&lt;!-- options continue --&gt;
     &lt;/fieldset&gt;
   <mark>&lt;/form-required-checkboxes&gt;</mark>
-  &lt;p id="group-state" role="status" hidden
-     data-message="{count} selected. {validity}"
-     data-valid-message="Within the limits."
-     data-invalid-message="Adjust your selection."&gt;&lt;/p&gt;
-  &lt;button type="button" data-allow-three&gt;Allow up to three&lt;/button&gt;
-  &lt;button type="reset"&gt;Reset selections&lt;/button&gt;
+  &lt;p
+    id=&quot;group-state&quot;
+    role=&quot;status&quot;
+    data-message=&quot;{count} selected. {validity}&quot;
+    data-valid-message=&quot;Within the limits.&quot;
+    data-invalid-message=&quot;Adjust your selection.&quot;
+    hidden=&quot;&quot;
+  &gt;&lt;/p&gt;
+  &lt;button type=&quot;button&quot; data-allow-three=&quot;&quot; disabled&gt;
+    Allow up to three
+  &lt;/button&gt;
+  &lt;button type=&quot;reset&quot;&gt;Reset selections&lt;/button&gt;
 &lt;/form&gt;
-<mark>&lt;script type="module"&gt;
-import '../define.js';</mark>
-const group = document.querySelector('#state-group');
-const output = document.querySelector('#group-state');
 
-function showState() {
-  const validity = <mark>group.valid</mark>
-    ? output.dataset.validMessage
-    : output.dataset.invalidMessage;
-  output.textContent = output.dataset.message
-    .replace('{count}', <mark>String(group.checkedCount)</mark>)
-    .replace('{validity}', validity);
-  output.hidden = false;
-}
-<mark>group.addEventListener('form-required-checkboxes:change', showState);</mark>
-if (<mark>group.refresh()</mark>) showState();
-
-document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; {
-  <mark>group.required = '1-3';</mark>
-  showState(); // Property assignment is silent.
-});
-<mark>&lt;/script&gt;</mark></code></pre>
+&lt;script type="module"&gt;
+<mark>export function mount(root) {
+  const group = root.querySelector('#state-group');
+  const output = root.querySelector('#group-state');
+  const allow = root.querySelector('[data-allow-three]');
+  const initial = { text: output.textContent, hidden: output.hidden };
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+  const showState = () =&gt; {
+    const validity = group.valid
+      ? output.dataset.validMessage
+      : output.dataset.invalidMessage;
+    output.textContent = output.dataset.message
+      .replace('{count}', String(group.checkedCount))
+      .replace('{validity}', validity);
+    output.hidden = false;
+  };
+  group.addEventListener(
+    'form-required-checkboxes:change',
+    showState,
+    options,
+  );
+  allow.disabled = true;
+  const ready = () =&gt; {
+    if (controller.signal.aborted || !group.refresh()) return;
+    allow.disabled = false;
+    showState();
+  };
+  const registry = (root.ownerDocument ?? root).defaultView.customElements;
+  if (registry.get('form-required-checkboxes')) ready();
+  else registry.whenDefined('form-required-checkboxes').then(ready);
+  allow.addEventListener(
+    'click',
+    () =&gt; {
+      group.required = '1-3';
+      showState();
+    },
+    options,
+  );
+  return () =&gt; {
+    controller.abort();
+    allow.disabled = true;
+    output.textContent = initial.text;
+    output.hidden = initial.hidden;
+  };
+}</mark>
+<mark>mount(document);</mark>
+&lt;/script&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
@@ -802,10 +884,10 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 												type="checkbox"
 												name="state-skills"
 												value="html"
-												checked
+												checked=""
 											/>
 											HTML</label
-										>
+										><!-- options continue -->
 										<label
 											><input
 												type="checkbox"
@@ -830,9 +912,13 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 									data-message="{count} selected. {validity}"
 									data-valid-message="Within the limits."
 									data-invalid-message="Adjust your selection."
-									hidden
+									hidden=""
 								></p>
-								<button type="button" data-allow-three>
+								<button
+									type="button"
+									data-allow-three=""
+									disabled
+								>
 									Allow up to three
 								</button>
 								<button type="reset">Reset selections</button>
@@ -841,8 +927,7 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 					</tabbed-interface>
 				</div>
 			</section>
-
-			<section id="translated-messages">
+			<section class="demo-section" id="translated-messages">
 				<h2>Translate group messages</h2>
 				<p>
 					Author messages in the page’s language and use
@@ -853,36 +938,40 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 					remain available but are deprecated in favor of authored
 					strings.
 				</p>
-
-				<div class="demo-section" id="spanish-messages">
+				<section class="demo-section" id="spanish-messages">
 					<h3>Spanish (Español)</h3>
 					<p>
 						These whole-phrase templates inherit Spanish from their
 						live example’s container.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
-								data-label="HTML"
 								controls="copy"
-								lang="en"
+								data-label="HTML"
 							>
 								<pre
+									tabindex="0"
 									aria-label="Código del ejemplo en español"
 									lang="es"
 									data-language="html"
-									tabindex="0"
-								><code><mark>&lt;form-required-checkboxes&#32;
-  required="2-4" 
-  notice-message="Elija entre {min} y {max} de la lista"
-  error-message="Debe elegir entre {min} y {max} opciones"&gt;</mark>
+								><code><mark>&lt;form-required-checkboxes
+  required=&quot;2-4&quot;
+  notice-message=&quot;Elija entre {min} y {max} de la lista&quot;
+  error-message=&quot;Debe elegir entre {min} y {max} opciones&quot;
+&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Opciones (elige de 2 a 4)&lt;/legend&gt;
-    &lt;label&gt; &lt;input type="checkbox" name="opciones[]" value="1"&gt; Opción 1 &lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;div&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;checkbox&quot; name=&quot;opciones[]&quot; value=&quot;1&quot; /&gt;
+        Opción 1 &lt;/label
+      &gt;&lt;!-- options continue --&gt;
+    &lt;/div&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 							</micro-lighter>
@@ -909,8 +998,8 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 														name="opciones[]"
 														value="1"
 													/>
-													Opción 1
-												</label>
+													Opción 1 </label
+												><!-- options continue -->
 												<label>
 													<input
 														type="checkbox"
@@ -952,7 +1041,7 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 										class="form-result"
 										role="status"
 										lang="es"
-										hidden
+										hidden=""
 									>
 										Selecciones válidas. Esta demostración
 										no ha enviado tus datos.
@@ -961,37 +1050,41 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="french-messages">
+				</section>
+				<section class="demo-section" id="french-messages">
 					<h3>French (Français)</h3>
 					<p>
 						Here, <code>{n}</code> represents the exact count; the
 						live example’s container supplies French.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
-								data-label="HTML"
 								controls="copy"
-								lang="en"
+								data-label="HTML"
 							>
 								<pre
+									tabindex="0"
 									aria-label="Code de l’exemple en français"
 									lang="fr"
 									data-language="html"
-									tabindex="0"
-								><code><mark>&lt;form-required-checkboxes&#32;
-  required="3" 
-  notice-message="Choisissez {n} de la liste"
-  error-message="Vous devez choisir exactement {n} options"&gt;</mark>
+								><code><mark>&lt;form-required-checkboxes
+  required=&quot;3&quot;
+  notice-message=&quot;Choisissez {n} de la liste&quot;
+  error-message=&quot;Vous devez choisir exactement {n} options&quot;
+&gt;</mark>
   &lt;fieldset&gt;
     &lt;legend&gt;Choix (choisissez-en 3)&lt;/legend&gt;
-    &lt;label&gt; &lt;input type="checkbox" name="choix[]" value="1"&gt; Choix 1 &lt;/label&gt;
-    &lt;!-- options continue --&gt;
+    &lt;div&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;checkbox&quot; name=&quot;choix[]&quot; value=&quot;1&quot; /&gt;
+        Choix 1 &lt;/label
+      &gt;&lt;!-- options continue --&gt;
+    &lt;/div&gt;
   &lt;/fieldset&gt;
 <mark>&lt;/form-required-checkboxes&gt;</mark></code></pre>
 							</micro-lighter>
@@ -1018,8 +1111,8 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 														name="choix[]"
 														value="1"
 													/>
-													Choix 1
-												</label>
+													Choix 1 </label
+												><!-- options continue -->
 												<label>
 													<input
 														type="checkbox"
@@ -1053,7 +1146,7 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 										class="form-result"
 										role="status"
 										lang="fr"
-										hidden
+										hidden=""
 									>
 										Choix valides. Cette démonstration n’a
 										pas envoyé vos données.
@@ -1062,25 +1155,17 @@ document.querySelector('[data-allow-three]').addEventListener('click', () =&gt; 
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
 		</main>
-
 		<footer>
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
-				View the source on
-				<a
-					href="https://github.com/aarongustafson/form-required-checkboxes"
-					>GitHub</a
-				>.
 			</p>
 		</footer>
-
-		<script src="../define.js" type="module"></script>
-		<script src="./demo.js" defer></script>
-		<script type="module" src="./api-demo.js"></script>
+		<script type="module" src="../define.js"></script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

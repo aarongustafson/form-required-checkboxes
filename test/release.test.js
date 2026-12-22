@@ -1,45 +1,53 @@
 import { execFileSync } from 'node:child_process';
 import {
-	copyFileSync,
-	mkdirSync,
+	cpSync,
+	mkdtempSync,
 	readFileSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { resolve, join } from 'node:path';
 import { it, expect } from 'vitest';
 
 it.each(['9.8.7', '10.0.0-rc.1+build.2'])(
-	'%s: publishing updates both version pins',
+	'%s: publishing updates authored and displayed pins and stages generated pages',
 	(version) => {
-		const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-		const fixture = join(root, `.release-test-fixture-${process.pid}`);
-		mkdirSync(fixture);
+		const root = resolve('.');
+		const fixture = mkdtempSync(join(tmpdir(), 'checkbox-release-'));
 		try {
-			mkdirSync(join(fixture, 'scripts'));
-			mkdirSync(join(fixture, 'demo'));
+			const index = JSON.parse(
+				readFileSync(join(root, 'examples/index.json'), 'utf8'),
+			);
+			for (const name of [
+				'scripts',
+				'examples',
+				'demo',
+				...index.publicFiles,
+			])
+				cpSync(join(root, name), join(fixture, name), {
+					recursive: true,
+				});
 			const pkg = JSON.parse(
 				readFileSync(join(root, 'package.json'), 'utf8'),
 			);
 			expect(pkg.scripts.version).toBe(
-				'node scripts/update-demo-versions.js && git add demo/esm.html',
+				'node scripts/update-demo-versions.js && npm run examples:build -- --stage && git add examples/esm/registration.html',
 			);
 			expect(pkg.scripts.postversion).toBe('git push --follow-tags');
 			pkg.version = version;
 			writeFileSync(join(fixture, 'package.json'), JSON.stringify(pkg));
-			for (const path of [
-				'scripts/update-demo-versions.js',
-				'demo/esm.html',
-			])
-				copyFileSync(join(root, path), join(fixture, path));
-			execFileSync(
-				process.execPath,
-				['scripts/update-demo-versions.js'],
-				{
-					cwd: fixture,
-				},
+			symlinkSync(
+				join(root, 'node_modules'),
+				join(fixture, 'node_modules'),
+				'dir',
 			);
+			execFileSync('git', ['init', '-q'], { cwd: fixture });
+			execFileSync('npm', ['run', 'version', '--ignore-scripts'], {
+				cwd: fixture,
+				stdio: 'pipe',
+			});
 			const updated = readFileSync(
 				join(fixture, 'demo/esm.html'),
 				'utf8',
@@ -47,6 +55,28 @@ it.each(['9.8.7', '10.0.0-rc.1+build.2'])(
 			expect(
 				updated.split(`form-required-checkboxes@${version}/`),
 			).toHaveLength(3);
+			expect(
+				readFileSync(
+					join(fixture, 'examples/esm/registration.html'),
+					'utf8',
+				),
+			).toContain(`form-required-checkboxes@${version}/`);
+			const staged = execFileSync(
+				'git',
+				['diff', '--cached', '--name-only'],
+				{ cwd: fixture, encoding: 'utf8' },
+			)
+				.trim()
+				.split('\n');
+			for (const file of [
+				'demo/index.html',
+				'demo/esm.html',
+				'demo/unpkg.html',
+				'demo/example-behaviors.js',
+				'examples/catalog.json',
+				'examples/esm/registration.html',
+			])
+				expect(staged).toContain(file);
 		} finally {
 			rmSync(fixture, { recursive: true, force: true });
 		}

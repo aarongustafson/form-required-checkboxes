@@ -125,6 +125,33 @@ async function textContrast(locator) {
 	return (await measurements(locator)).text;
 }
 
+test('copied state integration registers independently and retains native reset', async ({
+	page,
+}) => {
+	await demo(page);
+	const code = await page.locator('#live-state pre code').textContent();
+	await page.route('http://checkboxes.test/copied-state.html', (route) =>
+		route.fulfill({
+			contentType: 'text/html',
+			body: `<!doctype html><html lang="en"><title>Copied checkbox state</title><base href="http://checkboxes.test/demo/"><body>${code}</body></html>`,
+		}),
+	);
+	await page.goto('http://checkboxes.test/copied-state.html');
+	const allow = page.getByRole('button', { name: 'Allow up to three' });
+	await expect(allow).toBeEnabled();
+	await expect(page.locator('#group-state')).toContainText('1 selected.');
+	await allow.click();
+	await expect(page.locator('#state-group')).toHaveJSProperty(
+		'required',
+		'1-3',
+	);
+	await page.getByRole('checkbox').uncheck();
+	await expect(page.locator('#group-state')).toContainText('0 selected.');
+	await page.getByRole('button', { name: 'Reset selections' }).click();
+	await expect(page.getByRole('checkbox')).toBeChecked();
+	await expect(page.locator('#group-state')).toContainText('1 selected.');
+});
+
 test('translucent text and borders each composite once over their surface', async ({
 	page,
 }) => {
@@ -540,7 +567,7 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 			const page = await context.newPage();
 			let helperStatus;
 			page.on('response', (response) => {
-				if (response.url().endsWith('/demo/demo.js')) {
+				if (response.url().endsWith('/examples/form-behavior.js')) {
 					helperStatus = response.status();
 				}
 			});
@@ -801,7 +828,7 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 	}) => {
 		await demo(page, name);
 		// Optional enhancement is deliberately unavailable: inspect authored code.
-		const examples = page.locator('.demo-section');
+		const examples = page.locator('.demo-section:has(> .code-demo-pair)');
 		for (const example of await examples.all()) {
 			const id = await example.getAttribute('id');
 			expect(id).toBeTruthy();

@@ -1,0 +1,19 @@
+{
+	"id": "native-validation",
+	"title": "Include a required native field",
+	"description": "native-validation/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Required native field code", "live": "Live example" },
+	"live": {
+		"html": "native-validation/example.html",
+		"behavior": { "file": "form-behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "native-validation/example.html",
+			"language": "html",
+			"include": ["L2-L13", "L30-L32"]
+		}
+	]
+}
