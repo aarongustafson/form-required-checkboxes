@@ -15,7 +15,12 @@ false success message or navigate away from the demo.
 
 ## Development Setup
 
-Use Node.js 26 and npm 12.2.3, the version declared in `package.json`.
+Use Node.js 26, then install the npm version declared in `package.json`:
+
+```sh
+npm install -g npm@12.2.3 --ignore-scripts
+```
+
 Install from the lockfile with
 `npm ci --strict-allow-scripts --allow-git=none --allow-remote=none`.
 Run `npm run lint`, `npm run test:run`, and any declared `npm run test:types`
