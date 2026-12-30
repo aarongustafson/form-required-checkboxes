@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/form-required-checkboxes",
 		"tagName": "form-required-checkboxes",
 		"registrationExport": "./define.js",
-		"version": "3.4.1"
+		"version": "3.5.0"
 	},
 	"styles": "/* Component-specific examples only. See README.md before adding styles. */\nform-required-checkboxes {\n\tdisplay: block;\n}\nform-required-checkboxes small {\n\tcolor: inherit;\n}\n.form-result {\n\tborder-inline-start: 0.25rem solid currentColor;\n\tpadding-inline-start: 0.75rem;\n\tfont-weight: bold;\n}\n\n:where(\n\t\t#choose-three-skills,\n\t\t#native-validation,\n\t\t#require-two-to-four,\n\t\t#optional-maximum,\n\t\t#custom-messages,\n\t\t#shared-messages,\n\t\t#live-state,\n\t\t#spanish-messages,\n\t\t#french-messages,\n\t\t.component-story\n\t)\n\tfieldset\n\tdiv:has([type='checkbox']) {\n\tdisplay: flex;\n\tlist-style: none;\n\tflex-wrap: wrap;\n\tgap: 0.1rem;\n\tmargin-inline: 0;\n\tpadding-inline: 0;\n}\n:where(\n\t\t#choose-three-skills,\n\t\t#native-validation,\n\t\t#require-two-to-four,\n\t\t#optional-maximum,\n\t\t#custom-messages,\n\t\t#shared-messages,\n\t\t#live-state,\n\t\t#spanish-messages,\n\t\t#french-messages,\n\t\t.component-story\n\t)\n\tfieldset\n\tlabel:has([type='checkbox']) {\n\tflex-basis: 10rem;\n\tmargin-block: 0;\n\tfont-weight: normal;\n}\n",
 	"publicFiles": [
@@ -296,8 +296,8 @@
 				{
 					"file": "esm/registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { FormRequiredCheckboxesElement } from 'https://esm.sh/@aarongustafson/form-required-checkboxes@3.4.1/form-required-checkboxes.js?bundle&target=es2022';\n\n  if (!customElements.get('form-required-checkboxes')) {\n    customElements.define(\n      'form-required-checkboxes',\n      FormRequiredCheckboxesElement,\n    );\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormRequiredCheckboxesElement } from 'https://esm.sh/@aarongustafson/form-required-checkboxes@3.4.1/form-required-checkboxes.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-required-checkboxes')) {\n    customElements.define(\n      'form-required-checkboxes',\n      FormRequiredCheckboxesElement,\n    );\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { FormRequiredCheckboxesElement } from 'https://esm.sh/@aarongustafson/form-required-checkboxes@3.5.0/form-required-checkboxes.js?bundle&target=es2022';\n\n  if (!customElements.get('form-required-checkboxes')) {\n    customElements.define(\n      'form-required-checkboxes',\n      FormRequiredCheckboxesElement,\n    );\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormRequiredCheckboxesElement } from 'https://esm.sh/@aarongustafson/form-required-checkboxes@3.5.0/form-required-checkboxes.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-required-checkboxes')) {\n    customElements.define(\n      'form-required-checkboxes',\n      FormRequiredCheckboxesElement,\n    );\n  }\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "esm/example.html",
